@@ -1,0 +1,22 @@
+{
+  "name": "ecotech-kazakhstan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EcoTech Kazakhstan — экология және цифрлық шешімдер ақпараттық сайты (АКТ қорытынды жобасы, Нархоз университеті)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "python3 -m http.server 5173",
+    "server": "node server/server.js",
+    "test": "node tests/run-e2e.mjs",
+    "test:unit": "node tests/unit.mjs",
+    "media": "python3 tools/art.py && python3 tools/music.py && python3 tools/video.py"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "playwright": "^1.48.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI экологиялық көмекшісі — EcoTech Kazakhstan</title>
+  <meta name="description" content="Экологиялық деректерді автоматты талдайтын AI-агент және қазақша жауап беретін EcoBot чат-боты.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="icon" href="assets/img/ui/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/pages/assistant.js"></script>
+</head>
+<body>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker"><i data-lucide="bot"></i> 4-бөлім</span>
+      <h1>AI экологиялық көмекшісі</h1>
+      <p class="lead">Бұл бөлімде бір-бірінен тәуелсіз екі компонент бар: деректерді өзі жинап талдайтын <b>AI-агент</b> және сұрақтарға қазақ тілінде жауап беретін <b>EcoBot</b> чат-боты.</p>
+      <div class="btn-row"><a class="btn btn-light" href="#agent"><i data-lucide="sparkles"></i> AI-агент</a><a class="btn btn-outline-light" href="#ecobot"><i data-lucide="message-circle"></i> EcoBot</a></div>
+    </div>
+  </section>
+
+  <!-- AI-агент -->
+  <section class="section section--tight" id="agent">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker"><i data-lucide="sparkles"></i> 1-компонент</span><h2>AI-агент: автоматты экологиялық талдау</h2></div>
+        <p>Агент 10 қала бойынша деректерді API арқылы өзі жинайды, тексереді, AQI мен PM2.5-ті талдайды, қалаларды салыстырады және ұсыныстар береді.</p>
+      </div>
+      <div class="bento">
+        <article class="card span-5">
+          <div class="field"><label for="agent-city">Талданатын қала</label><select id="agent-city"></select></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn btn-primary" id="agent-run" type="button"><i data-lucide="sparkles"></i> AI талдау жасау</button>
+            <button class="btn btn-ghost" id="agent-refresh" type="button"><i data-lucide="refresh-cw"></i> Деректерді жаңарту</button>
+          </div>
+          <p style="margin:14px 0 10px"><span class="mode-pill" id="agent-mode"><span class="spinner"></span> Режим анықталуда…</span></p>
+          <ol class="agent-steps" id="agent-steps"></ol>
+          <h4 style="margin:16px 0 8px;font-size:.9rem">Агент журналы</h4>
+          <pre class="agent-log" id="agent-log" aria-live="polite">«AI талдау жасау» батырмасын басыңыз.</pre>
+        </article>
+        <article class="card span-7 agent-output" aria-live="polite">
+          <div id="agent-output">
+            <h3>Нәтиже осында шығады</h3>
+            <p class="muted">Агент іске қосылғанда мыналарды көрсетеді: таңдалған қаланың AQI деңгейі және оның түсіндірмесі, PM2.5-тің ДДҰ нормасына қатынасы, 10 қаланың ішіндегі орны, санаттар бойынша бөліну, ұсыныстар, деректердің уақыты мен дереккөзі.</p>
+          </div>
+          <div class="chart-box" id="agent-chart" style="margin-top:18px"></div>
+        </article>
+        <article class="card span-12">
+          <details>
+            <summary style="cursor:pointer;font-weight:700">Агент қалай жұмыс істейді? (алгоритм)</summary>
+            <ol class="small" style="margin-top:10px">
+              <li><b>Қабылдау:</b> қолданушы қаланы таңдап, «AI талдау жасау» батырмасын басады.</li>
+              <li><b>Әрекет (tool call):</b> агент Open-Meteo Air Quality API-ға 10 қала бойынша параллель сұраныс жібереді (us_aqi, pm2_5, pm10, CO, NO₂, O₃, SO₂) және температураны алады.</li>
+              <li><b>Тексеру:</b> жауаптың құрылымы, міндетті өрістер және деректер уақыты тексеріледі; сәтсіз сұраныстар журналға жазылады.</li>
+              <li><b>Талдау:</b> AQI санаты анықталады, PM2.5 ДДҰ тәуліктік нормасымен (15 мкг/м³) салыстырылады, басым ластағыш табылады, қалалар рейтингі мен орташа мәндер есептеледі, EPA 2024 формуласы бойынша PM2.5 индексі тексеріледі.</li>
+              <li><b>Қорытынды:</b> сервер қосылған болса, құрылымдалған фактілер тілдік модельге беріліп, қазақша қорытынды жазылады; әйтпесе қорытынды ережелер мен шаблондар бойынша құрастырылады (бұл режим генеративті AI деп аталмайды).</li>
+            </ol>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EcoBot -->
+  <section class="section section--tight" id="ecobot">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker"><i data-lucide="message-circle"></i> 2-компонент</span><h2>EcoBot — экологиялық чат-бот</h2></div>
+        <p>Хабарламалар тарихы браузерде сақталады. Enter — жіберу, Shift+Enter — жаңа жол. Қала атауын жазып, «ауа қандай?» деп сұрасаңыз, бот нақты уақыттағы деректерді API-дан алады.</p>
+      </div>
+      <div class="chat" id="chat">
+        <div class="chat-head">
+          <div class="avatar"><i data-lucide="leaf"></i></div>
+          <div><b>EcoBot</b><small data-chat-status><span class="status-dot"></span> Режим анықталуда…</small></div>
+          <button class="icon-btn" type="button" data-chat-clear aria-label="Чатты тазалау" title="Чатты тазалау"></button>
+        </div>
+        <div class="chat-log" role="log" aria-live="polite" aria-label="Хабарламалар тарихы"></div>
+        <div class="chat-quick" aria-label="Дайын сұрақтар"></div>
+        <form class="chat-form">
+          <label class="sr-only" for="chat-input">Хабарлама</label>
+          <textarea id="chat-input" rows="1" maxlength="600" placeholder="Сұрағыңызды жазыңыз…" autocomplete="off"></textarea>
+          <button class="btn btn-primary" type="submit" aria-label="Жіберу"><i data-lucide="send"></i><span class="hide-sm">Жіберу</span></button>
+        </form>
+        <p class="chat-note">EcoBot жауаптары анықтамалық сипатта. Медициналық мәселелер бойынша дәрігерге жүгініңіз.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

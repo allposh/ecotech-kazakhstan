@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жасыл технологиялар — EcoTech Kazakhstan</title>
+  <meta name="description" content="Күн және жел энергетикасы, электромобильдер, Smart City, қайта өңдеу, IoT, AI мониторинг, энергия үнемдеу, су ресурстары және жасыл экономика.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="icon" href="assets/img/ui/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/pages/technologies.js"></script>
+</head>
+<body>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker"><i data-lucide="cpu"></i> 3-бөлім</span>
+      <h1>Жасыл технологиялар</h1>
+      <p class="lead">Экологиялық мәселелерді шешуге көмектесетін 10 заманауи технология: сипаттамасы, жұмыс істеу қағидасы, артықшылықтары мен шектеулері және экологияға әсері.</p>
+      <div class="btn-row"><a class="btn btn-light" href="#table"><i data-lucide="table"></i> Салыстыру кестесіне өту</a></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid-2" id="tech-cards"></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container bento">
+      <article class="card span-7">
+        <h3>Электр өндірісінің өмірлік цикл шығарындылары</h3>
+        <div class="chart-box tall" id="lca-chart"></div>
+        <span class="source">Медиана мәндері, г CO₂-экв/кВт·сағ. Дереккөз: IPCC (2014). AR5 WGIII, Annex III: Technology-specific cost and performance parameters. <span class="tag fact">Нақты дерек</span></span>
+      </article>
+      <article class="card span-5 card-dark">
+        <h3>Қорытынды не дейді?</h3>
+        <p>Көмір станциясы бір киловатт-сағатқа құрлықтағы жел станциясынан шамамен <b>75 есе</b>, күн станциясынан <b>17 есе</b> көп парниктік газ шығарады (өмірлік цикл бойынша).</p>
+        <p>Қазақстанда электрдің 62%-ы көмірден алынатындықтан, әр жаңа жел немесе күн станциясы елдің көміртек ізін тікелей азайтады.</p>
+        <p class="muted small">Есептеу: 820 ÷ 11 ≈ 75; 820 ÷ 48 ≈ 17.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Динамикалық кесте -->
+  <section class="section section--tight" id="table">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker"><i data-lucide="table"></i> Динамикалық кесте</span><h2>Технологияларды салыстыру</h2></div>
+        <p>Кесте JavaScript арқылы құрылады. Іздеу, сұрыптау (тақырыпты басыңыз), сүзгілеу, жол қосу, өзгерту және жою мүмкін. Сіздің өзгерістеріңіз браузерде (localStorage) сақталады.</p>
+      </div>
+      <div class="alert alert-warn" style="margin-bottom:14px"><i data-lucide="info"></i><div><b>Дерек түрлері ажыратылған.</b> «Тиімділік» бағаны (0–100) — авторлардың салыстыруға арналған <b>шартты бағалауы</b>. «Нақты көрсеткіш» бағанында әр жолдың дереккөзі және «Нақты дерек» немесе «Шартты бағалау» белгісі көрсетілген.</div></div>
+      <div id="tech-table">
+        <div class="table-tools">
+          <div class="field"><label for="tt-search">Іздеу</label><input id="tt-search" type="search" placeholder="Мысалы: энергия, көлік, су…" autocomplete="off"></div>
+          <div class="field" style="flex:0 1 200px"><label for="tt-sector">Саласы</label><select id="tt-sector"></select></div>
+          <div class="field" style="flex:0 1 180px"><label for="tt-cost">Шығын деңгейі</label><select id="tt-cost"><option value="">Барлығы</option><option>Төмен</option><option>Орташа</option><option>Жоғары</option></select></div>
+          <div class="btn-row" style="align-self:end">
+            <button class="btn btn-primary" id="tt-add" type="button"><i data-lucide="plus"></i> Жол қосу</button>
+            <button class="btn btn-ghost" id="tt-export" type="button"><i data-lucide="download"></i> CSV</button>
+            <button class="btn btn-danger" id="tt-reset" type="button"><i data-lucide="rotate-ccw"></i> Бастапқы күй</button>
+          </div>
+        </div>
+        <p class="small muted" id="tt-count" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr>
+              <th aria-sort="none"><button type="button" data-sort="name">Технология <span>↕</span></button></th>
+              <th aria-sort="none"><button type="button" data-sort="sector">Қолданылу саласы <span>↕</span></button></th>
+              <th>Артықшылықтары</th>
+              <th>Экологиялық әсері</th>
+              <th aria-sort="none"><button type="button" data-sort="cost">Шығын деңгейі <span>↕</span></button></th>
+              <th aria-sort="none"><button type="button" data-sort="effScore">Тиімділік <span>↕</span></button></th>
+              <th>Нақты көрсеткіш және дереккөз</th>
+              <th><span class="sr-only">Әрекеттер</span></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Қосу/өзгерту формасы -->
+<div class="modal" id="tt-modal" role="dialog" aria-modal="true" aria-labelledby="tt-modal-title" aria-hidden="true">
+  <form class="modal-box" id="tt-form" novalidate>
+    <header><h3 id="tt-modal-title">Жаңа технология қосу</h3><button class="icon-btn" type="button" data-close-modal aria-label="Жабу"><i data-lucide="x"></i></button></header>
+    <div class="form-grid">
+      <div class="field"><label for="f-name">Технология атауы *</label><input id="f-name" name="name" type="text" maxlength="60" required></div>
+      <div class="field"><label for="f-sector">Қолданылу саласы *</label><input id="f-sector" name="sector" type="text" maxlength="40" list="tt-sector-list" required><datalist id="tt-sector-list"></datalist></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="f-benefits">Артықшылықтары</label><input id="f-benefits" name="benefits" type="text" maxlength="140"></div>
+    <div class="field" style="margin-top:12px"><label for="f-impact">Экологиялық әсері</label><input id="f-impact" name="impact" type="text" maxlength="140"></div>
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="f-cost">Шығын деңгейі *</label><select id="f-cost" name="cost"><option>Төмен</option><option>Орташа</option><option>Жоғары</option></select></div>
+      <div class="field"><label for="f-eff">Тиімділік (0–100) *</label><input id="f-eff" name="effScore" type="number" min="0" max="100" step="1" required></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="f-metric">Нақты көрсеткіш</label><input id="f-metric" name="metric" type="text" maxlength="160"></div>
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="f-source">Дереккөз</label><input id="f-source" name="source" type="text" maxlength="100"></div>
+      <div class="field"><label for="f-kind">Дерек түрі</label><select id="f-kind" name="kind"><option value="fact">Нақты дерек</option><option value="estimate">Шартты бағалау</option></select></div>
+    </div>
+    <p id="tt-error" role="alert" style="color:var(--danger);font-weight:600;min-height:1.4em;margin:12px 0 0"></p>
+    <div class="btn-row" style="justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-ghost" type="button" data-close-modal>Болдырмау</button>
+      <button class="btn btn-primary" type="submit">Сақтау</button>
+    </div>
+  </form>
+</div>
+<div class="modal" id="tt-confirm" role="alertdialog" aria-modal="true" aria-labelledby="tt-confirm-text">
+  <div class="modal-box" style="width:min(420px,100%)">
+    <h3 id="tt-confirm-text">Жоюды растаңыз</h3>
+    <p class="muted">Бұл әрекетті «Бастапқы күй» батырмасымен ғана қалпына келтіруге болады.</p>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-ghost" type="button" data-close-confirm>Жоқ</button>
+      <button class="btn btn-primary" type="button" id="tt-confirm-yes" style="background:var(--danger)">Иә, жою</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

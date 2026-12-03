@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мультимедиа және жоба туралы — EcoTech Kazakhstan</title>
+  <meta name="description" content="AI иллюстрациялар галереясы, қазақша бейнеролик, фондық музыка және EcoTech Kazakhstan жобасы туралы ақпарат.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="icon" href="assets/img/ui/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/pages/media.js"></script>
+</head>
+<body>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker"><i data-lucide="clapperboard"></i> 5-бөлім</span>
+      <h1>Мультимедиа және жоба туралы</h1>
+      <p class="lead">AI арқылы жасалған иллюстрациялар, бейнеролик және фондық музыка, сондай-ақ жобаның мақсаты, міндеттері, қолданылған технологиялар мен дереккөздер.</p>
+      <nav class="toc" aria-label="Бөлім мазмұны">
+        <a class="btn btn-light btn-sm" href="#gallery">AI суреттер</a>
+        <a class="btn btn-outline-light btn-sm" href="#video">AI видео</a>
+        <a class="btn btn-outline-light btn-sm" href="#music">AI музыка</a>
+        <a class="btn btn-outline-light btn-sm" href="#about">Жоба туралы</a>
+        <a class="btn btn-outline-light btn-sm" href="#sources">Дереккөздер</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- AI суреттер -->
+  <section class="section section--tight" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker"><i data-lucide="image"></i> AI суреттер</span><h2>Тақырыптық AI иллюстрациялар</h2></div>
+        <p>8 векторлық иллюстрация (тапсырмадағы 6 міндетті тақырып + бейнероликке арналған 2 сахна). Суретті басып, үлкейтіп көріңіз; ← → пернелерімен ауыстырыңыз.</p>
+      </div>
+      <div class="alert alert-info" style="margin-bottom:16px"><i data-lucide="info"></i><div><b>Қалай жасалды:</b> иллюстрацияларды <b>Claude (Anthropic)</b> AI моделі жазған процедуралық SVG-генератор (<code>tools/art.py</code>) құрастырды. Растрлық нейрожелілік генераторлар (Midjourney, DALL·E т.б.) қолданылмаған; оларға арналған дайын промпттар <code>docs/MEDIA_PROMPTS.md</code> файлында берілген.</div></div>
+      <div class="gallery" id="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- AI видео -->
+  <section class="section section--tight" id="video">
+    <div class="container bento">
+      <article class="span-8" style="padding:0">
+        <div class="player" id="video-player">
+          <div class="player-media">
+            <video preload="metadata" playsinline poster="assets/video/ecotech-film-poster.jpg" aria-label="Экология және цифрлық технологиялар: Қазақстанның жасыл болашағы — бейнеролик">
+              <source src="assets/video/ecotech-film.mp4" type="video/mp4">
+              <track kind="subtitles" src="assets/video/ecotech-film.kk.vtt" srclang="kk" label="Қазақша" default>
+              Браузеріңіз видеоны қолдамайды.
+            </video>
+          </div>
+          <div class="player-bar">
+            <button class="btn btn-primary btn-sm" type="button" data-play></button>
+            <input class="seek" type="range" min="0" max="1000" value="0" data-seek aria-label="Ойнату орны">
+            <span class="time" data-time>0:00 / 0:00</span>
+            <button class="icon-btn" type="button" data-mute aria-label="Дыбысты өшіру"></button>
+            <input class="vol" type="range" min="0" max="100" value="80" data-vol aria-label="Дыбыс деңгейі">
+            <button class="icon-btn" type="button" data-fs aria-label="Толық экран" title="Толық экран"><i data-lucide="maximize"></i></button>
+          </div>
+        </div>
+      </article>
+      <article class="card span-4">
+        <span class="kicker"><i data-lucide="film"></i> AI видео · 1 мин 37 с</span>
+        <h3>«Экология және цифрлық технологиялар: Қазақстанның жасыл болашағы»</h3>
+        <p class="small muted">Қазақ тіліндегі анимациялық ролик: 8 сахна, мәтіндер, анимацияланған диаграммалар және фондық музыка. Қазақша субтитрлер қосылған.</p>
+        <ol class="small" style="padding-left:1.2em">
+          <li>Кіріспе</li><li>Экологиялық мәселелер</li><li>Ауаның ластануы</li><li>Климаттың өзгеруі</li><li>Жасыл энергетика</li><li>Цифрлық шешімдер</li><li>Жасанды интеллекттің мүмкіндіктері</li><li>Қорытынды</li>
+        </ol>
+        <p class="small"><span class="tag">Жасалу жолы</span> Сценарий, анимация коды (Python, Pillow) және монтаж (FFmpeg) — Claude (Anthropic). Дикторлық дауыс жоқ; мәтін экранда және субтитрде берілген.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- AI музыка -->
+  <section class="section section--tight" id="music">
+    <div class="container">
+      <div class="player audio-card" id="audio-player">
+        <div class="cover"><i data-lucide="music"></i></div>
+        <div>
+          <span class="kicker"><i data-lucide="music-2"></i> AI музыка</span>
+          <h3 style="margin:0">«Дала мен цифр» — тыныш аспаптық фон (2:06)</h3>
+          <p class="small muted" style="margin:6px 0 10px">Ля-минор пад-аккордтары, пентатоникалық арпеджио және «дала желінің» дыбысы. Музыка тек «Ойнату» батырмасын басқанда қосылады.</p>
+          <audio preload="metadata" src="assets/audio/eco-ambient.mp3"></audio>
+          <div class="player-bar" style="padding:0">
+            <button class="btn btn-primary btn-sm" type="button" data-play></button>
+            <button class="icon-btn" type="button" data-restart aria-label="Басынан қайта ойнату" title="Қайта ойнату"></button>
+            <input class="seek" type="range" min="0" max="1000" value="0" data-seek aria-label="Ойнату орны">
+            <span class="time" data-time>0:00 / 0:00</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <button class="icon-btn" type="button" data-mute aria-label="Дыбысты өшіру"></button>
+            <input class="vol" type="range" min="0" max="100" value="60" data-vol aria-label="Дыбыс деңгейі">
+          </div>
+          <p class="small" style="margin:10px 0 0"><span class="tag">Жасалу жолы</span> Claude (Anthropic) жазған алгоритмдік композиция: NumPy синтезі (пад, Карплус–Стронг әдісі, реверберация), дайын сэмплдер қолданылмаған (<code>tools/music.py</code>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Жоба туралы -->
+  <section class="section section--tight" id="about">
+    <div class="container">
+      <div class="section-head"><div><span class="kicker"><i data-lucide="graduation-cap"></i> Жоба туралы</span><h2>EcoTech Kazakhstan жобасы</h2></div></div>
+      <div class="bento">
+        <article class="card span-6"><h3><i data-lucide="target"></i> Жобаның мақсаты</h3><p>Экологиялық мәселелерді түсіндіретін, Қазақстандағы қоршаған ортаның жағдайы туралы нақты деректер беретін және цифрлық технологиялардың экологиядағы рөлін көрсететін интерактивті мультимедиалық веб-сайт жасау.</p></article>
+        <article class="card span-6"><h3><i data-lucide="flame"></i> Өзектілігі</h3><p>Қазақстанда электрдің 62%-ы көмірден өндіріледі, ірі қалаларда қыста ауа ластануы жоғары, ал тұрмыстық қалдықтардың тек 25,8%-ы өңделеді. Сонымен бірге ел 2060 жылға дейін көміртек бейтараптығына жетуді мақсат етті. Азаматтардың экологиялық сауаттылығы мен ашық деректерге қолжетімділігі осы мақсатқа жетудің маңызды шарты.</p></article>
+        <article class="card span-6"><h3><i data-lucide="list-checks"></i> Міндеттері</h3><ul>
+          <li>Ашық API арқылы 10 қаланың ауа сапасын нақты уақытта көрсету;</li>
+          <li>10 жасыл технологияны сипаттап, динамикалық салыстыру кестесін жасау;</li>
+          <li>деректерді өзі жинап талдайтын AI-агент және қазақша EcoBot әзірлеу;</li>
+          <li>AI құралдарымен иллюстрация, видео және музыка жасау;</li>
+          <li>калькулятор, тест және күнделікті кеңес арқылы экологиялық сауаттылықты арттыру;</li>
+          <li>сайтты барлық құрылғыларға бейімдеп, тестілеу.</li></ul></article>
+        <article class="card span-6"><h3><i data-lucide="layers"></i> Қолданылған технологиялар</h3><ul>
+          <li><b>HTML5, CSS3, JavaScript (ES-модульдер)</b> — құрылым, дизайн, логика;</li>
+          <li><b>Vite</b> — әзірлеу сервері және өндірістік жинақ;</li>
+          <li><b>Chart.js</b> — диаграммалар; <b>Leaflet.js</b> + OpenStreetMap/CARTO — интерактивті карта;</li>
+          <li><b>Lucide Icons</b> — белгішелер; <b>LocalStorage</b> — кесте, чат, тақырып, калькулятор деректері;</li>
+          <li><b>Open-Meteo Air Quality API</b> (Copernicus CAMS) — экологиялық деректер;</li>
+          <li><b>Node.js сервері</b> (міндетті емес) — тілдік модельге қауіпсіз прокси;</li>
+          <li><b>Playwright</b> — автоматтандырылған браузерлік тесттер.</li></ul></article>
+        <article class="card span-12 card-dark"><h3><i data-lucide="sparkles"></i> Нақты қолданылған AI құралдары</h3>
+          <div class="table-wrap" style="background:transparent;border-color:rgba(255,255,255,.15)"><table class="stack" style="color:#e6fff4">
+            <thead><tr><th style="background:rgba(255,255,255,.06);color:#b9f5d8">Құрал</th><th style="background:rgba(255,255,255,.06);color:#b9f5d8">Не үшін қолданылды</th><th style="background:rgba(255,255,255,.06);color:#b9f5d8">Нәтиже</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Құрал"><b>Claude (Anthropic)</b></td><td data-l="Не үшін">Сайт архитектурасы мен кодын жазу, қазақша мәтіндер, деректерді іздеу және тексеру</td><td data-l="Нәтиже">6 парақшалы сайт, компоненттер, білім базасы</td></tr>
+              <tr><td data-l="Құрал"><b>Claude → SVG-генератор</b></td><td data-l="Не үшін">Иллюстрацияларды процедуралық түрде жасау (tools/art.py)</td><td data-l="Нәтиже">9 векторлық сурет (8 галереяда + басты бет)</td></tr>
+              <tr><td data-l="Құрал"><b>Claude → Python + FFmpeg</b></td><td data-l="Не үшін">Бейнероликтің сценарийі, анимациясы, монтажы (tools/video.py)</td><td data-l="Нәтиже">97 секундтық MP4, қазақша субтитр</td></tr>
+              <tr><td data-l="Құрал"><b>Claude → NumPy синтезі</b></td><td data-l="Не үшін">Фондық музыканы алгоритмдік түрде құрастыру (tools/music.py)</td><td data-l="Нәтиже">2 мин 6 с MP3</td></tr>
+              <tr><td data-l="Құрал"><b>Тілдік модель API (опция)</b></td><td data-l="Не үшін">AI-агент қорытындысы мен EcoBot генеративті жауаптары</td><td data-l="Нәтиже">Сервер дайын; API кілті берілмегендіктен қазір автономды режим жұмыс істейді</td></tr>
+            </tbody></table></div>
+          <p class="small" style="color:#a8cfc0;margin:12px 0 0">Midjourney, DALL·E, Sora, Suno сияқты растр/видео/музыка генераторлары бұл нұсқада қолданылмаған. Оларды пайдаланғыңыз келсе, дайын промпттар мен файлдарды ауыстыру нұсқаулығы <code>docs/MEDIA_PROMPTS.md</code> файлында.</p>
+        </article>
+        <article class="card span-6"><h3><i data-lucide="check-circle-2"></i> Жобаның нәтижесі</h3><p>Нәтижесінде 6 өзара байланысқан парақшадан тұратын бейімделгіш (responsive) веб-сайт жасалды: нақты уақыттағы мониторинг пен карта, 10 технология және CRUD-кесте, AI-агент пен EcoBot, калькулятор, 12 сұрақты тест, AI иллюстрациялар, бейнеролик пен музыка. Сайт жарық және қараңғы режимде жұмыс істейді, интернет шектеулі болса да негізгі функциялар (кесте, чат-бот, калькулятор, тест, офлайн диаграммалар) қолжетімді.</p></article>
+        <article class="card span-6"><h3><i data-lucide="flag"></i> Қорытынды</h3><p>Жоба экологиялық ақпаратты түсінікті етуде ашық деректер мен жасанды интеллекттің мүмкіндігін көрсетті. Нақты деректер шартты бағалаудан ажыратылып, әр сандық көрсеткішке дереккөз берілді. Болашақта «Қазгидромет» станцияларының деректерін, ауа сапасын болжау моделін және мобильді хабарландыруларды қосуға болады.</p>
+          <p class="small muted" data-authors></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Дереккөздер -->
+  <section class="section section--tight" id="sources">
+    <div class="container">
+      <div class="section-head"><div><span class="kicker"><i data-lucide="book-open"></i> APA 7</span><h2>Пайдаланылған дереккөздер</h2></div></div>
+      <ol class="refs card">
+        <li>Bureau of National Statistics of the Republic of Kazakhstan. (2026, November 11). <i>Over ten years, electricity production from renewable sources in Kazakhstan increased more than 16 times</i> [Za desyat' let proizvodstvo elektroenergii iz VIE v Kazakhstane vyroslo bolee chem v 16 raz]. https://stat.gov.kz/ru/news/za-desyat-let-proizvodstvo-elektroenergii-iz-vie-v-kazakhstane-vyroslo-bolee-chem-v-16-raz/</li>
+        <li>Bureau of National Statistics of the Republic of Kazakhstan. (2025). <i>Energy balance and energy efficiency of the Republic of Kazakhstan</i>. https://stat.gov.kz/en/industries/business-statistics/stat-energy/publications/411630/</li>
+        <li>Ember. (2026). <i>Kazakhstan has the wind to power its demand growth</i>. https://ember-energy.org/latest-insights/kazakhstan-has-the-wind-to-power-its-demand-growth</li>
+        <li>Government of the Republic of Kazakhstan. (2025, March 26). <i>Information and reference materials for the Government meeting</i> [Informatsionno-spravochnye materialy]. https://primeminister.kz/assets/media/ism-26032025.pdf</li>
+        <li>IPCC. (2014). Annex III: Technology-specific cost and performance parameters. In <i>Climate change 2014: Mitigation of climate change. Contribution of Working Group III to the Fifth Assessment Report</i> (pp. 1329–1356). Cambridge University Press.</li>
+        <li>Low-Carbon Power. (2026). <i>Electricity in Kazakhstan in 2025/2026</i>. https://lowcarbonpower.org/region/Kazakhstan</li>
+        <li>Open-Meteo. (2026). <i>Air quality API documentation</i>. https://open-meteo.com/en/docs/air-quality-api</li>
+        <li>Our World in Data. (2025). <i>Kazakhstan: CO₂ country profile</i>. https://ourworldindata.org/profile/co2/kazakhstan</li>
+        <li>President of the Republic of Kazakhstan. (2023). <i>Strategy of the Republic of Kazakhstan on achieving carbon neutrality by 2060</i> (Decree No. 121 of 2 February 2023). UNFCCC. https://unfccc.int/documents/641563</li>
+        <li>Scarborough, P., Appleby, P. N., Mizdrak, A., Briggs, A. D. M., Travis, R. C., Bradbury, K. E., &amp; Key, T. J. (2014). Dietary greenhouse gas emissions of meat-eaters, fish-eaters, vegetarians and vegans in the UK. <i>Climatic Change, 125</i>(2), 179–192. https://doi.org/10.1007/s10584-014-1169-1</li>
+        <li>UK Department for Energy Security and Net Zero. (2025). <i>Greenhouse gas reporting: Conversion factors 2025</i>. https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025</li>
+        <li>UNCTAD. (n.d.). <i>Kazakhstan: Policy strategies for a just low-carbon transition</i>. https://unctad.org/system/files/information-document/unda2030d27-kazakhstan-policy-strategies_en.pdf</li>
+        <li>U.S. Department of Energy. (n.d.). <i>All-electric vehicles</i>. fueleconomy.gov. https://www.fueleconomy.gov/feg/evtech.shtml</li>
+        <li>U.S. Department of Energy. (n.d.). <i>LED lighting</i>. https://www.energy.gov/energysaver/led-lighting</li>
+        <li>U.S. Environmental Protection Agency. (2024). <i>Final updates to the Air Quality Index (AQI) for particulate matter: Fact sheet</i>. https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf</li>
+        <li>World Health Organization. (2021). <i>WHO global air quality guidelines: Particulate matter (PM2.5 and PM10), ozone, nitrogen dioxide, sulfur dioxide and carbon monoxide</i>. https://www.who.int/publications/i/item/9789240034228</li>
+        <li>Kazinform. (n.d.). <i>Why it is still difficult for Kazakhstan to turn garbage into recyclables</i> [Pochemu Kazakhstanu poka trudno prevratit' musor vo vtorsyr'e]. https://www.inform.kz/ru/pochemu-kazahstanu-poka-trudno-prevratit-musor-vo-vtorsire-f0661e60</li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>

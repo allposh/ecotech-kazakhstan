@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoTech Kazakhstan — Экология және цифрлық шешімдер</title>
+  <meta name="description" content="EcoTech Kazakhstan: Қазақстан қалаларының ауа сапасы, жасыл технологиялар, AI экологиялық көмекшісі және экологиялық білім.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="icon" href="assets/img/ui/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+<noscript><div class="noscript">Сайттың интерактивті мүмкіндіктері үшін JavaScript қосыңыз.</div></noscript>
+<main id="main">
+
+  <!-- Hero баннер -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="kicker"><i data-lucide="leaf"></i> Тақырып №20 · Экология және цифрлық шешімдер</span>
+        <h1>Таза болашақ — <span>ақылды технологиялардан</span> басталады</h1>
+        <p class="lead">EcoTech Kazakhstan — Қазақстандағы қоршаған ортаның жағдайын нақты уақыттағы деректер арқылы түсіндіретін және экологияны жақсартуға көмектесетін цифрлық технологияларды таныстыратын ақпараттық платформа.</p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="#air-check"><i data-lucide="wind"></i> Ауа сапасын тексеру</a>
+          <a class="btn btn-outline-light" href="monitoring.html"><i data-lucide="map"></i> Мониторинг картасы</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>10</b><span>қаланың ауа сапасы</span></div>
+          <div><b>10</b><span>жасыл технология</span></div>
+          <div><b>2</b><span>AI компоненті: агент + EcoBot</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/img/ai/hero-nature-tech.svg" alt="Дала, таулар, жел турбиналары, күн панельдері және цифрлық датчиктер біріккен иллюстрация" width="1200" height="960">
+        <figcaption>AI иллюстрация · Claude (SVG)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Жобаның мақсаты -->
+  <section class="section section--tight">
+    <div class="container bento">
+      <article class="card span-7 reveal">
+        <span class="kicker"><i data-lucide="target"></i> Жобаның мақсаты</span>
+        <h2>Экологиялық деректерді әр адамға түсінікті ету</h2>
+        <p class="lead">Жобаның мақсаты — экологиялық мәселелерді түсіндіру, Қазақстандағы қоршаған ортаның жағдайы туралы сенімді ақпарат беру және заманауи цифрлық технологиялардың (IoT, жасанды интеллект, ашық API, Smart City) экологияны жақсартудағы рөлін көрсету.</p>
+        <p class="muted">Сайт ашық дереккөздерге сүйенеді: ауа сапасы Copernicus CAMS моделінің деректері негізінде Open-Meteo API арқылы алынады, ал статистикалық көрсеткіштердің әрқайсысына дереккөз көрсетілген.</p>
+      </article>
+      <article class="card span-5 reveal" id="air-check">
+        <span class="kicker"><i data-lucide="activity"></i> Жедел тексеру</span>
+        <h3>Қазір ауа қандай?</h3>
+        <div class="field">
+          <label for="quick-city">Қаланы таңдаңыз</label>
+          <select id="quick-city"></select>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn btn-primary" id="quick-check" type="button"><i data-lucide="wind"></i> Ауа сапасын тексеру</button>
+        </div>
+        <div id="quick-result" aria-live="polite" style="margin-top:16px"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Экологиялық көрсеткіштер -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker"><i data-lucide="bar-chart-3"></i> Негізгі көрсеткіштер</span>
+          <h2>Қазақстан экологиясы сандармен</h2>
+        </div>
+        <p>Әр карточкадағы сан ресми немесе халықаралық дереккөзден алынған. Дереккөз сілтемесі карточканың төменгі жағында.</p>
+      </div>
+      <div class="bento">
+        <article class="card stat-card hoverable span-4 reveal">
+          <div class="icon-chip"><i data-lucide="sun"></i></div>
+          <div class="value">7<small>%</small></div>
+          <p>2025 жылы электр энергиясының ЖЭК (ірі ГЭС-сіз) өндірген үлесі. Ірі ГЭС-термен қоса — 14,5%.</p>
+          <span class="tag fact">Нақты дерек</span>
+          <span class="source">ҚР Ұлттық статистика бюросы, 2026 · <a href="https://stat.gov.kz/ru/news/za-desyat-let-proizvodstvo-elektroenergii-iz-vie-v-kazakhstane-vyroslo-bolee-chem-v-16-raz/" target="_blank" rel="noopener">stat.gov.kz</a></span>
+        </article>
+        <article class="card stat-card hoverable span-4 reveal">
+          <div class="icon-chip"><i data-lucide="factory"></i></div>
+          <div class="value">62<small>%</small></div>
+          <p>2025 жылы ел электр энергиясының көмір жағатын станциялардан алынған үлесі.</p>
+          <span class="tag fact">Нақты дерек</span>
+          <span class="source">Ember, 2026 · <a href="https://ember-energy.org/latest-insights/kazakhstan-has-the-wind-to-power-its-demand-growth" target="_blank" rel="noopener">ember-energy.org</a></span>
+        </article>
+        <article class="card stat-card hoverable span-4 reveal">
+          <div class="icon-chip"><i data-lucide="zap"></i></div>
+          <div class="value">≈603<small> г/кВт·сағ</small></div>
+          <p>Электр желісінің көміртек сыйымдылығы (CO₂-экв., 2025 ж. сәуір – 2026 ж. наурыз).</p>
+          <span class="tag fact">Нақты дерек</span>
+          <span class="source">Low-Carbon Power (Ember деректері) · <a href="https://lowcarbonpower.org/region/Kazakhstan" target="_blank" rel="noopener">lowcarbonpower.org</a></span>
+        </article>
+        <article class="card stat-card hoverable span-4 reveal">
+          <div class="icon-chip"><i data-lucide="recycle"></i></div>
+          <div class="value">25,8<small>%</small></div>
+          <p>2024 жылы қатты тұрмыстық қалдықтарды өңдеу деңгейі (жоспар — 30%). Жыл сайын 4,5 млн тоннадан астам қалдық түзіледі.</p>
+          <span class="tag fact">Нақты дерек</span>
+          <span class="source">ҚР Үкімет отырысының материалдары, 26.03.2025 · <a href="https://primeminister.kz/assets/media/ism-26032025.pdf" target="_blank" rel="noopener">primeminister.kz</a></span>
+        </article>
+        <article class="card stat-card hoverable span-4 reveal">
+          <div class="icon-chip"><i data-lucide="cloud"></i></div>
+          <div class="value">13,9<small> т CO₂</small></div>
+          <p>2024 жылы бір адамға шаққандағы CO₂ шығарындысы (әлемдік орташадан шамамен 3 есе жоғары).</p>
+          <span class="tag fact">Нақты дерек</span>
+          <span class="source">Our World in Data · <a href="https://ourworldindata.org/profile/co2/kazakhstan" target="_blank" rel="noopener">ourworldindata.org</a></span>
+        </article>
+        <article class="card stat-card hoverable span-4 card-dark reveal">
+          <div class="icon-chip" style="background:rgba(110,231,183,.15);color:#6ee7b7"><i data-lucide="flag"></i></div>
+          <div class="value" style="color:#6ee7b7">2060</div>
+          <p>Қазақстанның көміртек бейтараптығына қол жеткізу мақсаты — Президенттің 2023 жылғы 2 ақпандағы №121 Жарлығымен бекітілген стратегия.</p>
+          <span class="source">UNFCCC · <a href="https://unfccc.int/documents/641563" target="_blank" rel="noopener">unfccc.int</a></span>
+        </article>
+        <article class="card span-12 reveal">
+          <div class="section-head" style="margin-bottom:12px">
+            <h3 style="margin:0">ЖЭК-тің электр өндірісіндегі үлесі (ірі ГЭС-сіз), %</h3>
+            <span class="tag fact">Нақты дерек</span>
+          </div>
+          <div class="chart-box" id="res-chart"></div>
+          <span class="source">Дереккөздер: ҚР Ұлттық статистика бюросы (2015, 2024, 2025); ҚР Энергетика министрлігі (2022); UNCTAD (2023).</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Аналитикалық мәтін -->
+  <section class="section section--tight">
+    <div class="container bento">
+      <article class="card span-8 reveal prose" style="max-width:none">
+        <span class="kicker"><i data-lucide="file-text"></i> Қысқаша талдау</span>
+        <h2>Неге бұл тақырып өзекті?</h2>
+        <p>Қазақстан — энергетикасы көмірге негізделген, аумағы кең, климаты күрт континенталды ел. Электр энергиясының басым бөлігі әлі де көмір жағатын станцияларда өндіріледі, ал олардың едәуір бөлігі ескірген. Қыс мезгілінде жылыту маусымы мен ауа тоқырауы (температуралық инверсия) Алматы, Астана, Қарағанды, Өскемен сияқты қалаларда ұсақ бөлшектердің (PM2.5) жоғары концентрациясына әкеледі.</p>
+        <p>Сонымен қатар оң өзгерістер де бар: жаңартылатын энергия көздерінің үлесі он жылда 0,6%-дан 7%-ға дейін өсті, ал 2060 жылға дейін көміртек бейтараптығына жету стратегиясы қабылданды. Бұл өзгерістерді жеделдету үшін цифрлық құралдар маңызды: IoT датчиктері ластануды нақты уақытта өлшейді, жасанды интеллект деректерді талдап болжам жасайды, ал ашық API-лер ақпаратты әр азаматқа қолжетімді етеді.</p>
+        <p>EcoTech Kazakhstan осы үш бағытты бір жерге біріктіреді: <a href="monitoring.html">мониторинг</a>, <a href="technologies.html">технологиялар</a> және <a href="assistant.html">AI көмекшісі</a>.</p>
+      </article>
+      <article class="card span-4 card-dark reveal" id="tip-card">
+        <span class="kicker" style="color:#b9f5d8;background:rgba(110,231,183,.14)"><i data-lucide="lightbulb"></i> Күннің эко-кеңесі</span>
+        <p data-tip-text style="font-size:1.1rem;color:#fff;min-height:5.5em"></p>
+        <div class="btn-row" style="align-items:center;justify-content:space-between">
+          <span class="small" data-tip-num style="color:#a8cfc0"></span>
+          <button class="btn btn-sm btn-light" type="button" data-tip-next><i data-lucide="refresh-cw"></i> Жаңа кеңес</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Бөлімдерге өту -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker"><i data-lucide="compass"></i> Бөлімдер</span><h2>Сайтты зерттеңіз</h2></div>
+      </div>
+      <div class="grid-3">
+        <a class="card hoverable nav-card reveal" href="monitoring.html"><div class="icon-chip"><i data-lucide="map-pin"></i></div><h3>Экологиялық мониторинг</h3><p class="muted">10 қаладағы AQI, PM2.5, PM10, CO, NO₂ және температура. Интерактивті карта, салыстыру, диаграммалар.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal" href="technologies.html"><div class="icon-chip"><i data-lucide="cpu"></i></div><h3>Жасыл технологиялар</h3><p class="muted">Күн мен жел энергиясынан бастап IoT пен AI-ға дейін 10 технология және динамикалық салыстыру кестесі.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal" href="assistant.html"><div class="icon-chip"><i data-lucide="bot"></i></div><h3>AI экологиялық көмекшісі</h3><p class="muted">Деректерді автоматты талдайтын AI-агент және қазақша жауап беретін EcoBot чат-боты.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal" href="eco-lab.html"><div class="icon-chip"><i data-lucide="calculator"></i></div><h3>Эко-зертхана</h3><p class="muted">Көміртек ізі калькуляторы және 12 сұрақтан тұратын экологиялық тест.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal" href="media.html"><div class="icon-chip"><i data-lucide="clapperboard"></i></div><h3>Мультимедиа және жоба туралы</h3><p class="muted">AI иллюстрациялар галереясы, бейнеролик, фондық музыка және жоба құжаттамасы.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal card-dark" href="media.html#about"><div class="icon-chip" style="background:rgba(110,231,183,.15);color:#6ee7b7"><i data-lucide="graduation-cap"></i></div><h3>Жоба туралы</h3><p class="muted">Мақсаты, міндеттері, қолданылған технологиялар мен AI құралдары, дереккөздер.</p><span class="go" style="color:#6ee7b7">Өту <i data-lucide="arrow-right"></i></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

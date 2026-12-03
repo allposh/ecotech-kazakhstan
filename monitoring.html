@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Экологиялық мониторинг — EcoTech Kazakhstan</title>
+  <meta name="description" content="Қазақстанның 10 қаласындағы ауа сапасы: AQI, PM2.5, PM10, CO, NO₂, температура. Интерактивті карта және салыстыру.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="icon" href="assets/img/ui/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/pages/monitoring.js"></script>
+</head>
+<body>
+<noscript><div class="noscript">Мониторинг бөлімі JavaScript арқылы жұмыс істейді.</div></noscript>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker"><i data-lucide="activity"></i> 2-бөлім</span>
+      <h1>Экологиялық мониторинг</h1>
+      <p class="lead">Қазақстанның 10 ірі қаласындағы ауа сапасы нақты уақыт режимінде. Қаланы таңдасаңыз, барлық көрсеткіштер мен диаграммалар автоматты түрде жаңарады.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <!-- Басқару панелі -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="table-tools" style="margin:0">
+          <div class="field" style="flex:1 1 220px">
+            <label for="city-select">Қала</label>
+            <select id="city-select"></select>
+          </div>
+          <div class="btn-row" style="align-self:end">
+            <button class="btn btn-primary" id="refresh" type="button"><i data-lucide="refresh-cw"></i> Деректерді жаңарту</button>
+          </div>
+          <div style="align-self:end;display:flex;align-items:center;gap:8px;min-height:46px" class="small">
+            <span class="status-dot" id="live-dot"></span><span id="live-text">Жүктелуде…</span>
+          </div>
+        </div>
+        <div class="chips" id="city-chips" style="margin-top:12px" aria-label="Қаланы жылдам таңдау"></div>
+      </div>
+
+      <div id="global-error"></div>
+
+      <div class="bento">
+        <article class="card span-5" id="city-card" aria-live="polite">
+          <div class="skeleton" style="height:320px"></div>
+        </article>
+        <article class="card span-7" style="padding:12px">
+          <div id="map" class="map" aria-label="Қазақстан қалаларының ауа сапасы картасы"></div>
+          <p class="small muted" style="margin:8px 4px 0">Маркердегі сан — AQI. Маркерді басып, қаланы таңдаңыз.</p>
+        </article>
+
+        <article class="card span-12">
+          <div class="section-head" style="margin-bottom:10px">
+            <div><h3 style="margin:0">AQI шкаласы мен түстік индикаторлар</h3><p class="small">Қолданылған стандарт: <b>US EPA Air Quality Index (0–500)</b>. AQI мәнін Open-Meteo сервисі CAMS деректері бойынша есептейді.</p></div>
+            <a class="btn btn-ghost btn-sm" href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">Стандарт туралы</a>
+          </div>
+          <div class="aqi-scale" id="aqi-scale"></div>
+        </article>
+
+        <article class="card span-7">
+          <h3 id="trend-title">Соңғы 48 сағаттағы өзгеріс</h3>
+          <div class="chart-box" id="trend-chart"></div>
+          <span class="source">Сағаттық мәндер: Open-Meteo Air Quality API (кеше + бүгін, болжамды сағаттарды қоса).</span>
+        </article>
+        <article class="card span-5">
+          <h3>ДДҰ нұсқаулығымен салыстыру</h3>
+          <div class="chart-box" id="who-chart"></div>
+          <span class="source">Ағымдағы концентрацияның ДДҰ (WHO, 2021) тәуліктік нұсқаулық мәніне қатынасы, %. 100% сызығы — шекті мән.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Қалаларды салыстыру -->
+  <section class="section section--tight" id="compare">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker"><i data-lucide="git-compare"></i> Салыстыру</span><h2>Қалалардың рейтингі</h2></div>
+        <p>Барлық 10 қала бір уақытта сұралады. Кестенің тақырыбын басып сұрыптауға болады.</p>
+      </div>
+      <div class="bento">
+        <article class="card span-6">
+          <h3>AQI бойынша қалалар</h3>
+          <div class="chart-box tall" id="rank-chart"></div>
+        </article>
+        <article class="card span-6">
+          <h3>Екі қаланы салыстыру</h3>
+          <div class="form-grid">
+            <div class="field"><label for="cmp-a">1-қала</label><select id="cmp-a"></select></div>
+            <div class="field"><label for="cmp-b">2-қала</label><select id="cmp-b"></select></div>
+          </div>
+          <div id="cmp-out" style="margin-top:14px"></div>
+        </article>
+        <article class="card span-12" style="padding:0;overflow:hidden">
+          <div class="table-wrap" style="border:0;border-radius:0">
+            <table class="stack" id="rank-table">
+              <thead><tr>
+                <th><button data-sort="name">Қала ↕</button></th>
+                <th><button data-sort="aqi">AQI ↕</button></th>
+                <th>Санат</th>
+                <th><button data-sort="pm2_5">PM2.5 ↕</button></th>
+                <th><button data-sort="pm10">PM10 ↕</button></th>
+                <th><button data-sort="nitrogen_dioxide">NO₂ ↕</button></th>
+                <th><button data-sort="carbon_monoxide">CO ↕</button></th>
+                <th><button data-sort="temp">Темп., °C ↕</button></th>
+                <th>Жаңартылған уақыты</th>
+              </tr></thead>
+              <tbody><tr><td colspan="9"><div class="skeleton" style="height:40px"></div></td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <div class="alert alert-info" style="margin-top:16px">
+        <i data-lucide="info"></i>
+        <div><b>Деректер туралы маңызды ескерту.</b> Көрсеткіштер Еуропалық Copernicus атмосфераны бақылау қызметінің (CAMS) жаһандық моделінен алынады (кеңістіктік рұқсаты ≈ 45 км). Бұл — модельдік бағалау, «Қазгидромет» РМК-ның жерүсті станцияларының тікелей өлшемі емес, сондықтан нақты аудандағы мәннен өзгеше болуы мүмкін. Ресми өлшемдер үшін <a href="https://www.kazhydromet.kz" target="_blank" rel="noopener">kazhydromet.kz</a> сайтын қараңыз. Концентрациялар — мкг/м³.</div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
