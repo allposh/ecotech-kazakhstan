@@ -23,20 +23,30 @@ export class AqiMap {
   initLeaflet() {
     const L = window.L;
     this.map = L.map(this.el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([48.2, 67.5], 4);
+    /* Leaflet-тің әдепкі префиксін (жалау белгісімен) қарапайым мәтінмен ауыстыру */
+    this.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     this.setTiles();
-    document.addEventListener('themechange', () => this.setTiles());
     setTimeout(() => this.map.invalidateSize(), 200);
   }
 
-  setTiles() {
+  /**
+   * Негізгі тайлдар — 2ГИС картасы (Қазақстан қалалары қазақ/орыс атауларымен).
+   * 2ГИС тайлдары жүктелмесе, автоматты түрде OpenStreetMap-ке ауысады.
+   * Қараңғы режимде карта CSS сүзгісімен күңгірттеледі (design-v2.css).
+   */
+  setTiles(provider = this.provider || '2gis') {
     if (this.engine !== 'leaflet') { this.render(this.items, this.selected); return; }
     const L = window.L;
-    const dark = document.documentElement.dataset.theme === 'dark';
+    this.provider = provider;
     if (this.tiles) this.map.removeLayer(this.tiles);
-    this.tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`, {
-      maxZoom: 12, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-    }).addTo(this.map);
+    const P = {
+      '2gis': ['https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', { subdomains: '0123', maxZoom: 18, attribution: '&copy; <a href="https://2gis.kz" target="_blank" rel="noopener">2ГИС</a>' }],
+      osm: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }],
+    };
+    const [url, opts] = P[provider];
+    this.tiles = L.tileLayer(url, opts).addTo(this.map);
+    let errors = 0;
+    this.tiles.on('tileerror', () => { errors += 1; if (errors === 3 && provider === '2gis') this.setTiles('osm'); });
   }
 
   /** items: [{ city, aqi|null, pm25|null }] */

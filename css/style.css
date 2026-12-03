@@ -251,7 +251,7 @@ input[type='range'] { width: 100%; accent-color: var(--emerald); }
 .chart-box.tall { height: 380px; }
 .chart-box canvas, .chart-box svg { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
 .map { height: 460px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); position: relative; z-index: 1; }
-.map svg { width: 100%; height: 100%; }
+.map > svg { width: 100%; height: 100%; }
 .leaflet-popup-content { font-family: var(--font-body); }
 .map-marker { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 800 11px var(--font-body); border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
 @media (max-width: 640px) { .map { height: 340px; } .chart-box { height: 280px; } }

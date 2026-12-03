@@ -513,3 +513,10 @@ input[type='text'], input[type='number'], input[type='search'], select, textarea
 @media (max-width: 340px) { .brand span { display: none; } }
 /* Тақырып ауысқанда түстердің біркелкі өзгеруі */
 .theme-anim *, .theme-anim *::before, .theme-anim *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important; }
+
+/* Leaflet: тартымды атрибуция, қараңғы режимдегі карта */
+.leaflet-control-attribution { font-size: 10px; border-radius: 8px 0 0 0; background: rgba(255, 255, 255, .8) !important; }
+.leaflet-control-attribution svg { display: none !important; }
+.leaflet-control-zoom a { border-radius: 10px !important; }
+.leaflet-control-zoom { border: 0 !important; box-shadow: var(--shadow-sm) !important; border-radius: 12px !important; overflow: hidden; }
+[data-theme='dark'] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
