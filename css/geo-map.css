@@ -1,0 +1,154 @@
+/* =========================================================================
+   EcoTech GeoMap — 3D ГАЖ-картаның интерфейсі («цифрлық егіз» стилі)
+   Графит + қою жасыл негіз, бирюза/изумруд акценттер, мөлдір панельдер.
+   ========================================================================= */
+.geo { position: relative; height: clamp(520px, 72vh, 760px); border-radius: 22px; overflow: hidden; isolation: isolate; background: #0b1512; box-shadow: inset 0 0 0 1px var(--line); }
+.geo .geo-map { position: absolute; inset: 0; height: auto; border: 0; border-radius: 0; box-shadow: none; }
+.geo.geo-fallback { height: auto; background: transparent; }
+.geo.geo-fallback .geo-map { position: relative; height: 460px; }
+.geo:fullscreen { height: 100vh; border-radius: 0; }
+.geo-note { margin: 10px 4px 0; }
+.geo [hidden] { display: none !important; }
+
+/* Ортақ мөлдір панель */
+.geo-panel, .geo-tools, .geo-radar, .geo-legend, .geo-card {
+  position: absolute; z-index: 5; color: #E6F6EF;
+  background: rgba(10, 22, 19, .74); border: 1px solid rgba(167, 243, 208, .14);
+  backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-radius: 18px; box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .7);
+  font-size: .84rem;
+}
+.geo .small { font-size: .74rem; }
+.geo-ibtn { width: 36px; height: 36px; border-radius: 11px; border: 1px solid rgba(167, 243, 208, .16); background: rgba(255, 255, 255, .05); color: #E6F6EF; display: inline-grid; place-items: center; cursor: pointer; transition: background-color .2s, transform .25s var(--spring, ease); }
+.geo-ibtn:hover { background: rgba(34, 211, 238, .16); transform: translateY(-1px); }
+.geo-ibtn svg { width: 18px; height: 18px; }
+
+/* Қабаттар панелі */
+.geo-panel { top: 12px; left: 12px; width: 268px; max-height: calc(100% - 24px); display: flex; flex-direction: column; transition: width .35s var(--ease, ease); }
+.geo-panel header { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 10px 14px; border-bottom: 1px solid rgba(167, 243, 208, .1); }
+.geo-panel header b { display: inline-flex; gap: 8px; align-items: center; font-family: var(--font-display); letter-spacing: .01em; }
+.geo-panel header b svg { width: 17px; height: 17px; color: #22D3EE; }
+.geo-panel header .geo-ibtn svg { transition: transform .3s; }
+.geo-panel.collapsed { width: auto; }
+.geo-panel.collapsed .geo-body { display: none; }
+.geo-panel.collapsed header .geo-ibtn svg { transform: rotate(-90deg); }
+.geo-body { padding: 10px 12px 12px; overflow-y: auto; display: grid; gap: 12px; scrollbar-width: thin; }
+.geo-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .05); }
+.geo-seg button { border: 0; background: transparent; color: #A8C4B8; font: 700 .85rem var(--font-body); padding: 7px; border-radius: 9px; cursor: pointer; transition: background-color .25s, color .25s; }
+.geo-seg button[aria-pressed='true'] { background: linear-gradient(120deg, #059669, #22D3EE); color: #fff; box-shadow: 0 6px 16px -8px rgba(34, 211, 238, .9); }
+.geo-toggles { display: grid; gap: 2px; }
+.geo-toggle { display: grid; grid-template-columns: 22px minmax(0, 1fr) 34px; align-items: center; gap: 9px; padding: 6px 6px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: .82rem; transition: background-color .2s; }
+.geo-toggle:hover { background: rgba(255, 255, 255, .05); }
+.geo-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.geo-sw { width: 22px; height: 8px; border-radius: 4px; opacity: .45; transition: opacity .25s; }
+.geo-switch { width: 34px; height: 20px; border-radius: 99px; background: rgba(255, 255, 255, .14); position: relative; transition: background-color .25s; }
+.geo-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .3s var(--spring, ease); }
+.geo-toggle input:checked ~ .geo-switch { background: linear-gradient(120deg, #10B981, #22D3EE); }
+.geo-toggle input:checked ~ .geo-switch::after { transform: translateX(14px); }
+.geo-toggle input:checked ~ .geo-sw { opacity: 1; }
+.geo-toggle input:focus-visible ~ .geo-switch { outline: 2px solid #22D3EE; outline-offset: 2px; }
+.geo-toggle input:disabled ~ * { opacity: .45; }
+.geo-field label { display: flex; justify-content: space-between; font-size: .78rem; color: #A8C4B8; margin-bottom: 6px; }
+.geo-field output { color: #E6F6EF; font-weight: 700; }
+.geo-field input[type='range'] { width: 100%; }
+.geo-hour-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.geo-hour-chips button { border: 1px solid rgba(167, 243, 208, .16); background: rgba(255, 255, 255, .04); color: #CDEBDE; font: 600 .72rem var(--font-body); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+.geo-hour-chips button:hover { background: rgba(34, 211, 238, .16); }
+.geo-lite { display: flex; gap: 8px; align-items: center; font-size: .76rem; color: #A8C4B8; font-weight: 500; }
+.geo-status { margin: 0; font-size: .72rem; line-height: 1.45; color: #9DBDB0; }
+.geo-status[data-kind='error'] { color: #FCA5A5; }
+
+/* Камера құралдары */
+.geo-tools { top: 12px; right: 58px; display: flex; gap: 6px; align-items: center; padding: 6px; }
+.geo-cam { display: inline-flex; gap: 10px; padding: 0 8px; font-size: .74rem; color: #A8C4B8; white-space: nowrap; }
+.geo-cam b { color: #E6F6EF; font-variant-numeric: tabular-nums; }
+
+/* Радар уақыт шкаласы */
+.geo-radar { left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 12px; width: min(640px, calc(100% - 320px)); }
+.geo-radar-range { min-width: 120px; }
+.geo-radar-range { flex: 1 1 auto; }
+.geo-radar-time { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; font-size: .78rem; }
+.geo-cov { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-size: .72rem; color: #A8C4B8; }
+.geo-credit { color: #67E8F9; font-size: .68rem; white-space: nowrap; margin-left: auto; }
+.geo-play { flex: none; background: linear-gradient(120deg, #059669, #22D3EE); border-color: transparent; }
+
+/* Легенда */
+.geo-legend { left: 12px; bottom: 14px; width: 268px; padding: 10px 12px; display: grid; gap: 10px; max-height: 40%; overflow-y: auto; }
+.geo:not(.geo-ready) .geo-legend { display: none; }
+.geo-panel:not(.collapsed) ~ .geo-legend { display: none; }
+.gl-row b { font-size: .78rem; }
+.gl-row .small { color: #9DBDB0; display: block; }
+.gl-bar { height: 8px; border-radius: 4px; margin-top: 6px; }
+.gl-ticks { display: flex; justify-content: space-between; font-size: .66rem; color: #9DBDB0; margin-top: 3px; }
+.gl-snow { font-size: .68rem; color: #9DBDB0; margin-top: 4px; display: flex; align-items: center; gap: 6px; }
+.gl-snow i { width: 18px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #e0f2fe, #f472b6); }
+
+/* Жел бөлшектері */
+.geo-wind { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity .4s; mix-blend-mode: screen; }
+[data-theme='light'] .geo-wind { mix-blend-mode: multiply; }
+
+/* Қала маркерлері */
+.geo-marker { border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transform-origin: bottom center; animation: gm-in .6s var(--spring, ease) both; }
+.geo-marker[hidden] { display: none; }
+.gm-pin { position: relative; width: 38px; height: 38px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; background: var(--aqi); border: 3px solid #fff; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .6); transition: transform .3s var(--spring, ease); }
+.gm-pin b { transform: rotate(45deg); font: 800 11px var(--font-body); color: #fff; }
+.geo-marker.dark-text .gm-pin b { color: #1f2937; }
+.gm-name { font: 700 11px var(--font-body); color: #fff; padding: 2px 7px; border-radius: 7px; background: rgba(8, 22, 18, .78); white-space: nowrap; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .6); }
+.geo-marker:hover .gm-pin, .geo-marker:focus-visible .gm-pin { transform: rotate(-45deg) scale(1.15); }
+.geo-marker.selected .gm-pin { transform: rotate(-45deg) scale(1.22); }
+.geo-marker.selected .gm-pin::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--aqi); animation: gm-pulse 1.8s ease-out infinite; }
+.geo-marker.selected .gm-name { background: linear-gradient(120deg, #059669, #0891B2); }
+.geo-city-zoom .geo-marker:not(.selected) { opacity: .75; transform: scale(.85); }
+@keyframes gm-in { from { transform: translateY(-12px) scale(.4); opacity: 0; } }
+@keyframes gm-pulse { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* Қала карточкасы */
+.geo-card { top: 64px; right: 12px; width: 300px; max-height: calc(100% - 140px); overflow-y: auto; padding: 14px; display: grid; gap: 12px; }
+.geo-card.gc-in { animation: gc-in .5s var(--ease, ease) both; }
+@keyframes gc-in { from { opacity: 0; transform: translateX(20px); } }
+.geo-card header { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.geo-card h3 { margin: 2px 0 0; color: #fff; font-size: 1.3rem; }
+.geo-card .muted { color: #9DBDB0; }
+.gc-air { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.gc-aqi { width: 74px; height: 74px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(circle, rgba(10, 22, 19, .95) 58%, transparent 60%), conic-gradient(var(--aqi) 0 100%); box-shadow: 0 0 24px -6px var(--aqi); }
+.gc-aqi b { font: 800 1.5rem var(--font-display); line-height: 1; color: #fff; }
+.gc-aqi span { font-size: .6rem; color: #9DBDB0; }
+.gc-pm { display: grid; gap: 3px; margin-top: 8px; font-size: .78rem; color: #CDEBDE; }
+.gc-pm b { color: #fff; }
+.gc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.gc-grid > div { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; align-items: center; padding: 8px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(167, 243, 208, .08); }
+.gc-grid i { grid-row: span 2; width: 24px; height: 24px; display: grid; place-items: center; color: #22D3EE; font-style: normal; }
+.gc-grid i svg { width: 18px; height: 18px; }
+.gc-grid span { font-size: .66rem; color: #9DBDB0; }
+.gc-grid b { font-size: .82rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gc-arrow { font: 800 16px var(--font-body) !important; transform: rotate(var(--dir)); transition: transform .6s var(--ease, ease); }
+.gc-spark svg { width: 100%; height: auto; margin: 6px 0; font: 600 9px var(--font-body); fill: #9DBDB0; }
+.geo-card .btn-ghost { background: rgba(255, 255, 255, .06); color: #E6F6EF; border-color: rgba(167, 243, 208, .18); }
+
+/* MapLibre басқару элементтерін стильге сәйкестендіру */
+.geo .maplibregl-ctrl-group { background: rgba(10, 22, 19, .78); border: 1px solid rgba(167, 243, 208, .14); border-radius: 12px; box-shadow: none; overflow: hidden; backdrop-filter: blur(10px); }
+.geo .maplibregl-ctrl-group button + button { border-top: 1px solid rgba(167, 243, 208, .1); }
+.geo .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) brightness(1.6); }
+.geo .maplibregl-ctrl-group button:hover { background-color: rgba(34, 211, 238, .16); }
+.geo .maplibregl-ctrl-attrib { font-size: 10px; background: rgba(10, 22, 19, .7) !important; color: #CDEBDE; border-radius: 8px 0 0 0; }
+.geo .maplibregl-ctrl-attrib a { color: #67E8F9; }
+.geo .maplibregl-ctrl-scale { background: rgba(10, 22, 19, .6); color: #E6F6EF; border-color: #A7F3D0; }
+.geo .maplibregl-ctrl-bottom-right { bottom: 0; }
+
+/* Бейімделу */
+@media (max-width: 900px) {
+  .geo-radar { width: calc(100% - 24px); bottom: 12px; flex-wrap: wrap; gap: 6px 10px; }
+  .geo-legend { display: none; }
+  .geo-card { top: auto; bottom: 86px; left: 12px; right: 12px; width: auto; max-height: 52%; }
+  .geo-tools .geo-cam { display: none; }
+}
+@media (max-width: 640px) {
+  .geo { height: 78vh; min-height: 520px; }
+  .geo-panel { width: calc(100% - 70px); max-height: 55%; }
+  .geo-panel:not(.collapsed) ~ .geo-tools { display: none; }
+  .geo-tools { top: auto; bottom: 150px; right: 12px; flex-direction: column; }
+  .geo-credit { width: 100%; text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .geo-marker, .geo-marker.selected .gm-pin::after, .geo-card.gc-in { animation: none; }
+}

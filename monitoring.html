@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/design-v2.css">
+  <link rel="stylesheet" href="css/geo-map.css">
   <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" crossorigin=""></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script type="module" src="js/pages/monitoring.js"></script>
 </head>
@@ -52,12 +53,26 @@
       <div id="global-error"></div>
 
       <div class="bento">
+        <article class="card span-12 geo-card-wrap" data-accent="teal">
+          <div class="section-head" style="margin-bottom:12px;align-items:end">
+            <div><span class="kicker"><i data-lucide="globe"></i> 3D ГАЖ</span><h3 style="margin:6px 0 0;font-size:1.35rem">Қазақстанның интерактивті 3D картасы</h3></div>
+            <p class="small muted" style="max-width:62ch;margin:0">Тінтуірмен жылжытыңыз; оң батырма немесе Ctrl + сүйреу — бұру мен еңкейту. Қаланы басқанда камера 3D ғимараттарға ұшады. Радар — нақты бақылау (RainViewer), болжам қабаттары — Open-Meteo моделі.</p>
+          </div>
+          <div class="geo" id="geo-wrap">
+            <div id="map" class="map geo-map" aria-label="Қазақстан қалаларының ауа сапасы мен ауа райының 3D картасы"></div>
+          </div>
+        </article>
+
         <article class="card span-5" id="city-card" aria-live="polite" data-accent="teal">
           <div class="skeleton" style="height:320px"></div>
         </article>
-        <article class="card span-7" style="padding:12px">
-          <div style="position:relative"><div id="map" class="map" aria-label="Қазақстан қалаларының ауа сапасы картасы"></div><div class="map-legend" aria-hidden="true">AQI <i style="background:#00e400"></i><i style="background:#ffd500"></i><i style="background:#ff7e00"></i><i style="background:#ff0000"></i><i style="background:#8f3f97"></i><i style="background:#7e0023"></i></div></div>
-          <p class="small muted" style="margin:8px 4px 0">Маркердегі сан — AQI. Маркерді басып, қаланы таңдаңыз.</p>
+        <article class="card span-7">
+          <div class="section-head" style="margin-bottom:12px;align-items:center"><h3 id="trend-title" style="margin:0">Соңғы 48 сағаттағы өзгеріс</h3><div id="trend-tabs"></div></div>
+          <div class="chart-box" id="trend-chart"></div>
+          <span class="source">Сағаттық мәндер: Open-Meteo Air Quality API (кеше + бүгін, болжамды сағаттарды қоса).</span>
+          <h3 style="margin-top:22px">ДДҰ нұсқаулығымен салыстыру</h3>
+          <div class="chart-box" id="who-chart" style="height:240px"></div>
+          <span class="source">Ағымдағы концентрацияның ДДҰ (WHO, 2021) тәуліктік нұсқаулық мәніне қатынасы, %. 100% сызығы — шекті мән.</span>
         </article>
 
         <article class="card span-12">
@@ -66,17 +81,6 @@
             <a class="btn btn-ghost btn-sm" href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">Стандарт туралы</a>
           </div>
           <div class="aqi-scale" id="aqi-scale"></div>
-        </article>
-
-        <article class="card span-7">
-          <div class="section-head" style="margin-bottom:12px;align-items:center"><h3 id="trend-title" style="margin:0">Соңғы 48 сағаттағы өзгеріс</h3><div id="trend-tabs"></div></div>
-          <div class="chart-box" id="trend-chart"></div>
-          <span class="source">Сағаттық мәндер: Open-Meteo Air Quality API (кеше + бүгін, болжамды сағаттарды қоса).</span>
-        </article>
-        <article class="card span-5">
-          <h3>ДДҰ нұсқаулығымен салыстыру</h3>
-          <div class="chart-box" id="who-chart"></div>
-          <span class="source">Ағымдағы концентрацияның ДДҰ (WHO, 2021) тәуліктік нұсқаулық мәніне қатынасы, %. 100% сызығы — шекті мән.</span>
         </article>
       </div>
     </div>

@@ -11,6 +11,8 @@ import { CITIES } from '../js/data/cities.js';
 import { KB, QUICK_QUESTIONS } from '../js/data/knowledge-base.js';
 import { QUIZ } from '../js/data/quiz.js';
 import { TECHNOLOGIES } from '../js/data/technologies.js';
+import * as WX from '../js/lib/weather.js';
+import { KZ_OUTLINE } from '../js/data/kz-outline.js';
 
 let passed = 0;
 const results = [];
@@ -93,6 +95,64 @@ test('Мазмұн: 10 технология, ≥10 тест сұрағы, біл
   QUIZ.forEach((q) => assert.ok(q.c >= 0 && q.c < q.a.length && q.e));
   assert.ok(KB.length >= 20);
 });
+
+
+/* ---------------- 3D ГАЖ-карта: weather.js ---------------- */
+test('ГАЖ: нүкте Қазақстан шекарасының ішінде/сыртында', () => {
+  assert.ok(KZ_OUTLINE.length > 20);
+  [[76.9, 43.24], [71.43, 51.13], [69.6, 42.3], [51.9, 47.1], [80.25, 50.41]].forEach((p) => assert.ok(WX.pointInPolygon(p), `ішінде: ${p}`));
+  [[37.6, 55.75], [116.4, 39.9], [66.96, 39.65], [87.6, 43.8]].forEach((p) => assert.ok(!WX.pointInPolygon(p), `сыртында: ${p}`));
+});
+
+test('ГАЖ: болжам торы шекараны қамтиды, нүктелер саны шектеулі', () => {
+  const g = WX.buildGrid();
+  assert.ok(g.length >= 40 && g.length <= 200, `нүкте саны ${g.length}`);
+  g.forEach(([lon, lat]) => assert.ok(WX.pointInPolygon([lon, lat]) || WX.distanceToPolygon([lon, lat]) <= 1.2 + 1e-9));
+});
+
+test('ГАЖ: IDW интерполяциясы және Меркатор түрлендіруі', () => {
+  const pts = [{ lon: 70, lat: 45, v: 0 }, { lon: 72, lat: 45, v: 10 }, { lon: 71, lat: 46, v: null }];
+  assert.equal(WX.idw(70, 45, pts), 0);
+  assert.equal(WX.idw(72, 45, pts), 10);
+  assert.ok(Math.abs(WX.idw(71, 45, pts) - 5) < 1e-9, 'ортасында 5');
+  assert.equal(WX.idw(71, 45, [{ lon: 1, lat: 1, v: null }]), null, 'деректер жоқ → null, ойдан шығарылмайды');
+  [40.5, 48, 55.4].forEach((lat) => assert.ok(Math.abs(WX.mercYToLat(WX.latToMercY(lat)) - lat) < 1e-9));
+});
+
+test('ГАЖ: жел векторы, румбтар, түс шкаласы, WMO кодтары', () => {
+  const n = WX.windToUV(36, 0); // солтүстіктен 10 м/с → оңтүстікке
+  assert.ok(Math.abs(n.u) < 1e-9 && Math.abs(n.v + 10) < 1e-9);
+  const w = WX.windToUV(36, 270); // батыстан → шығысқа
+  assert.ok(Math.abs(w.u - 10) < 1e-9);
+  assert.equal(WX.compass(0), 'С'); assert.equal(WX.compass(90), 'Ш'); assert.equal(WX.compass(180), 'О'); assert.equal(WX.compass(270), 'Б'); assert.equal(WX.compass(-45), 'СБ');
+  assert.deepEqual(WX.colorAt('precipitation', 0), [0, 0, 0, 0], 'жауын жоқ → мөлдір');
+  assert.equal(WX.colorAt('precipitation', null)[3], 0);
+  assert.ok(WX.colorAt('precipitation', 5)[3] > 150);
+  assert.equal(WX.weatherText(0), 'Ашық'); assert.equal(WX.weatherText(63), 'Жаңбыр'); assert.equal(WX.weatherText(73), 'Қар'); assert.equal(WX.weatherText(95), 'Найзағай');
+  assert.match(WX.radarTileUrl('https://tilecache.rainviewer.com', '/v2/radar/1'), /^https:\/\/tilecache\.rainviewer\.com\/v2\/radar\/1\/256\/\{z\}\/\{x\}\/\{y\}\/2\/1_1\.png$/);
+});
+
+/* Асинхронды тесттер: желі сұраныстары жалған fetch арқылы */
+const asyncTests = [];
+const atest = (name, fn) => asyncTests.push([name, fn]);
+atest('ГАЖ: RainViewer кадрлары оқылады, қате жауап — түсінікті қате (жалған дерек жоқ)', async () => {
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ host: 'https://h', generated: 1, radar: { past: [{ time: 10, path: '/a' }, { time: 20, path: '/b' }] } }) });
+  const r = await WX.fetchRadarFrames();
+  assert.equal(r.frames.length, 2); assert.equal(r.host, 'https://h');
+});
+atest('ГАЖ: тор болжамы — пішім тексеріледі, сервер қатесі WeatherError береді', async () => {
+  const grid = [[70, 45], [72, 46]];
+  globalThis.fetch = async () => ({ ok: true, json: async () => grid.map((_, i) => ({ hourly: { time: [0, 3600], precipitation: [i, i + 1] } })) });
+  const fc = await WX.fetchGridForecast(grid);
+  assert.deepEqual(WX.gridValues(fc, 'precipitation', 1).map((p) => p.v), [1, 2]);
+  globalThis.fetch = async () => ({ ok: false, status: 503 });
+  await assert.rejects(() => WX.fetchCityWeather({ id: 'x-test', lat: 1, lon: 1 }), WX.WeatherError);
+  globalThis.fetch = async () => { throw new TypeError('offline'); };
+  await assert.rejects(() => WX.fetchCityWeather({ id: 'y-test', lat: 1, lon: 1 }), /қосылу мүмкін болмады/);
+});
+for (const [name, fn] of asyncTests) {
+  try { await fn(); passed += 1; results.push(`✓ ${name}`); } catch (e) { results.push(`✗ ${name}\n    ${e.message}`); process.exitCode = 1; }
+}
 
 console.log(results.join('\n'));
 console.log(`\n${passed}/${results.length} тест сәтті өтті.`);

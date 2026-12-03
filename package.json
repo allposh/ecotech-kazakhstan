@@ -12,6 +12,7 @@
     "server": "node server/server.js",
     "test": "node tests/run-e2e.mjs",
     "test:unit": "node tests/unit.mjs",
+    "test:geo": "node tests/run-geo-e2e.mjs",
     "media": "python3 tools/art.py && python3 tools/music.py && python3 tools/video.py"
   },
   "devDependencies": {

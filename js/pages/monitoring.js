@@ -6,6 +6,7 @@ import { fetchCity, fetchAllCities, parseLocal, SOURCE } from '../lib/api.js';
 import { AQI_LEVELS, AQI_STANDARD, aqiLevel, aqiPercent, POLLUTANTS, WHO_24H } from '../lib/aqi.js';
 import { renderChart } from '../lib/charts.js';
 import { AqiMap } from '../components/map.js';
+import { GeoMap, geoSupported } from '../components/geo-map.js';
 import { refreshIcons } from '../lib/icons.js';
 import { createTabs } from '../components/tabs.js';
 import { countUp } from '../lib/motion.js';
@@ -39,7 +40,8 @@ $('#aqi-scale').innerHTML = AQI_LEVELS.map((l) => {
   return `<div style="background:${l.color};color:${l.dark ? '#1f2937' : '#fff'}"><b>${range}</b>${esc(l.name)}</div>`;
 }).join('');
 
-const map = new AqiMap($('#map'), { onSelect: (id) => selectCity(id) });
+/* 3D ГАЖ-карта (MapLibre); WebGL немесе кітапхана жоқ болса — схемалық SVG-карта */
+const map = geoSupported() ? new GeoMap($('#map'), { onSelect: (id) => selectCity(id) }) : new AqiMap($('#map'), { onSelect: (id) => selectCity(id) });
 
 function setLive(state, text) {
   const dot = $('#live-dot');
@@ -176,7 +178,7 @@ async function loadAll(force = false) {
 function renderMap() {
   const items = CITIES.map((city) => {
     const d = all.find((x) => x.city.id === city.id);
-    return { city, aqi: d ? Math.round(d.current.us_aqi) : null, pm25: d ? d.current.pm2_5 : null };
+    return { city, aqi: d ? Math.round(d.current.us_aqi) : null, pm25: d ? d.current.pm2_5 : null, pm10: d ? d.current.pm10 : null };
   });
   map.render(items, selected);
 }
@@ -222,7 +224,7 @@ function renderTable() {
       <td class="num" data-l="Темп.">${r.weather ? fmt(r.weather.temperature_2m) : '—'}</td>
       <td data-l="Уақыты" class="small">${t ? esc(fmtDate(t)) : '—'}</td></tr>`;
   }).join('');
-  $$('button[data-city]', tb).forEach((b) => b.addEventListener('click', () => { selectCity(b.dataset.city); scrollTo({ top: 0, behavior: 'smooth' }); }));
+  $$('button[data-city]', tb).forEach((b) => b.addEventListener('click', () => { selectCity(b.dataset.city); $('#geo-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
 }
 
 $$('#rank-table th button').forEach((b) => b.addEventListener('click', () => {
