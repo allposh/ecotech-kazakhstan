@@ -4,7 +4,7 @@ import { svgIcon } from '../lib/icons.js';
 
 export function initGallery(grid, items, base = 'assets/img/ai/') {
   grid.innerHTML = items.map((it, i) => `
-    <figure class="reveal">
+    <figure class="reveal" data-cat="${esc(it.cat || '')}" style="--i:${i % 3}">
       <button type="button" data-i="${i}" aria-label="Үлкейтіп көру: ${esc(it.title)}"><img src="${base}${it.file}" alt="${esc(it.title)}" loading="lazy" width="1600" height="1000"></button>
       <figcaption><b>${esc(it.title)}</b><span class="muted">${esc(it.text)}</span></figcaption>
     </figure>`).join('');

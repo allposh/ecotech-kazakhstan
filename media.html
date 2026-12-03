@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/design-v2.css">
   <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script type="module" src="js/pages/media.js"></script>
@@ -40,6 +41,7 @@
         <p>8 векторлық иллюстрация (тапсырмадағы 6 міндетті тақырып + бейнероликке арналған 2 сахна). Суретті басып, үлкейтіп көріңіз; ← → пернелерімен ауыстырыңыз.</p>
       </div>
       <div class="alert alert-info" style="margin-bottom:16px"><i data-lucide="info"></i><div><b>Қалай жасалды:</b> иллюстрацияларды <b>Claude (Anthropic)</b> AI моделі жазған процедуралық SVG-генератор (<code>tools/art.py</code>) құрастырды. Растрлық нейрожелілік генераторлар (Midjourney, DALL·E т.б.) қолданылмаған; оларға арналған дайын промпттар <code>docs/MEDIA_PROMPTS.md</code> файлында берілген.</div></div>
+      <div id="gallery-tabs" style="margin-bottom:18px"></div>
       <div class="gallery" id="gallery-grid"></div>
     </div>
   </section>
@@ -66,7 +68,7 @@
           </div>
         </div>
       </article>
-      <article class="card span-4">
+      <article class="card span-4" data-accent="rose">
         <span class="kicker"><i data-lucide="film"></i> AI видео · 1 мин 37 с</span>
         <h3>«Экология және цифрлық технологиялар: Қазақстанның жасыл болашағы»</h3>
         <p class="small muted">Қазақ тіліндегі анимациялық ролик: 8 сахна, мәтіндер, анимацияланған диаграммалар және фондық музыка. Қазақша субтитрлер қосылған.</p>
@@ -108,16 +110,16 @@
     <div class="container">
       <div class="section-head"><div><span class="kicker"><i data-lucide="graduation-cap"></i> Жоба туралы</span><h2>EcoTech Kazakhstan жобасы</h2></div></div>
       <div class="bento">
-        <article class="card span-6"><h3><i data-lucide="target"></i> Жобаның мақсаты</h3><p>Экологиялық мәселелерді түсіндіретін, Қазақстандағы қоршаған ортаның жағдайы туралы нақты деректер беретін және цифрлық технологиялардың экологиядағы рөлін көрсететін интерактивті мультимедиалық веб-сайт жасау.</p></article>
-        <article class="card span-6"><h3><i data-lucide="flame"></i> Өзектілігі</h3><p>Қазақстанда электрдің 62%-ы көмірден өндіріледі, ірі қалаларда қыста ауа ластануы жоғары, ал тұрмыстық қалдықтардың тек 25,8%-ы өңделеді. Сонымен бірге ел 2060 жылға дейін көміртек бейтараптығына жетуді мақсат етті. Азаматтардың экологиялық сауаттылығы мен ашық деректерге қолжетімділігі осы мақсатқа жетудің маңызды шарты.</p></article>
-        <article class="card span-6"><h3><i data-lucide="list-checks"></i> Міндеттері</h3><ul>
+        <article class="card span-6 lift" data-accent="emerald"><h3><i data-lucide="target"></i> Жобаның мақсаты</h3><p>Экологиялық мәселелерді түсіндіретін, Қазақстандағы қоршаған ортаның жағдайы туралы нақты деректер беретін және цифрлық технологиялардың экологиядағы рөлін көрсететін интерактивті мультимедиалық веб-сайт жасау.</p></article>
+        <article class="card span-6 lift" data-accent="rose"><h3><i data-lucide="flame"></i> Өзектілігі</h3><p>Қазақстанда электрдің 62%-ы көмірден өндіріледі, ірі қалаларда қыста ауа ластануы жоғары, ал тұрмыстық қалдықтардың тек 25,8%-ы өңделеді. Сонымен бірге ел 2060 жылға дейін көміртек бейтараптығына жетуді мақсат етті. Азаматтардың экологиялық сауаттылығы мен ашық деректерге қолжетімділігі осы мақсатқа жетудің маңызды шарты.</p></article>
+        <article class="card span-6 lift" data-accent="violet"><h3><i data-lucide="list-checks"></i> Міндеттері</h3><ul>
           <li>Ашық API арқылы 10 қаланың ауа сапасын нақты уақытта көрсету;</li>
           <li>10 жасыл технологияны сипаттап, динамикалық салыстыру кестесін жасау;</li>
           <li>деректерді өзі жинап талдайтын AI-агент және қазақша EcoBot әзірлеу;</li>
           <li>AI құралдарымен иллюстрация, видео және музыка жасау;</li>
           <li>калькулятор, тест және күнделікті кеңес арқылы экологиялық сауаттылықты арттыру;</li>
           <li>сайтты барлық құрылғыларға бейімдеп, тестілеу.</li></ul></article>
-        <article class="card span-6"><h3><i data-lucide="layers"></i> Қолданылған технологиялар</h3><ul>
+        <article class="card span-6 lift" data-accent="teal"><h3><i data-lucide="layers"></i> Қолданылған технологиялар</h3><ul>
           <li><b>HTML5, CSS3, JavaScript (ES-модульдер)</b> — құрылым, дизайн, логика;</li>
           <li><b>Vite</b> — әзірлеу сервері және өндірістік жинақ;</li>
           <li><b>Chart.js</b> — диаграммалар; <b>Leaflet.js</b> + OpenStreetMap/CARTO — интерактивті карта;</li>
@@ -137,8 +139,8 @@
             </tbody></table></div>
           <p class="small" style="color:#a8cfc0;margin:12px 0 0">Midjourney, DALL·E, Sora, Suno сияқты растр/видео/музыка генераторлары бұл нұсқада қолданылмаған. Оларды пайдаланғыңыз келсе, дайын промпттар мен файлдарды ауыстыру нұсқаулығы <code>docs/MEDIA_PROMPTS.md</code> файлында.</p>
         </article>
-        <article class="card span-6"><h3><i data-lucide="check-circle-2"></i> Жобаның нәтижесі</h3><p>Нәтижесінде 6 өзара байланысқан парақшадан тұратын бейімделгіш (responsive) веб-сайт жасалды: нақты уақыттағы мониторинг пен карта, 10 технология және CRUD-кесте, AI-агент пен EcoBot, калькулятор, 12 сұрақты тест, AI иллюстрациялар, бейнеролик пен музыка. Сайт жарық және қараңғы режимде жұмыс істейді, интернет шектеулі болса да негізгі функциялар (кесте, чат-бот, калькулятор, тест, офлайн диаграммалар) қолжетімді.</p></article>
-        <article class="card span-6"><h3><i data-lucide="flag"></i> Қорытынды</h3><p>Жоба экологиялық ақпаратты түсінікті етуде ашық деректер мен жасанды интеллекттің мүмкіндігін көрсетті. Нақты деректер шартты бағалаудан ажыратылып, әр сандық көрсеткішке дереккөз берілді. Болашақта «Қазгидромет» станцияларының деректерін, ауа сапасын болжау моделін және мобильді хабарландыруларды қосуға болады.</p>
+        <article class="card span-6 lift" data-accent="lime"><h3><i data-lucide="check-circle-2"></i> Жобаның нәтижесі</h3><p>Нәтижесінде 6 өзара байланысқан парақшадан тұратын бейімделгіш (responsive) веб-сайт жасалды: нақты уақыттағы мониторинг пен карта, 10 технология және CRUD-кесте, AI-агент пен EcoBot, калькулятор, 12 сұрақты тест, AI иллюстрациялар, бейнеролик пен музыка. Сайт жарық және қараңғы режимде жұмыс істейді, интернет шектеулі болса да негізгі функциялар (кесте, чат-бот, калькулятор, тест, офлайн диаграммалар) қолжетімді.</p></article>
+        <article class="card span-6 lift" data-accent="amber"><h3><i data-lucide="flag"></i> Қорытынды</h3><p>Жоба экологиялық ақпаратты түсінікті етуде ашық деректер мен жасанды интеллекттің мүмкіндігін көрсетті. Нақты деректер шартты бағалаудан ажыратылып, әр сандық көрсеткішке дереккөз берілді. Болашақта «Қазгидромет» станцияларының деректерін, ауа сапасын болжау моделін және мобильді хабарландыруларды қосуға болады.</p>
           <p class="small muted" data-authors></p></article>
       </div>
     </div>
@@ -148,7 +150,7 @@
   <section class="section section--tight" id="sources">
     <div class="container">
       <div class="section-head"><div><span class="kicker"><i data-lucide="book-open"></i> APA 7</span><h2>Пайдаланылған дереккөздер</h2></div></div>
-      <ol class="refs card">
+      <ol class="refs card" data-accent="sky">
         <li>Bureau of National Statistics of the Republic of Kazakhstan. (2026, November 11). <i>Over ten years, electricity production from renewable sources in Kazakhstan increased more than 16 times</i> [Za desyat' let proizvodstvo elektroenergii iz VIE v Kazakhstane vyroslo bolee chem v 16 raz]. https://stat.gov.kz/ru/news/za-desyat-let-proizvodstvo-elektroenergii-iz-vie-v-kazakhstane-vyroslo-bolee-chem-v-16-raz/</li>
         <li>Bureau of National Statistics of the Republic of Kazakhstan. (2025). <i>Energy balance and energy efficiency of the Republic of Kazakhstan</i>. https://stat.gov.kz/en/industries/business-statistics/stat-energy/publications/411630/</li>
         <li>Ember. (2026). <i>Kazakhstan has the wind to power its demand growth</i>. https://ember-energy.org/latest-insights/kazakhstan-has-the-wind-to-power-its-demand-growth</li>

@@ -42,7 +42,8 @@ npm run build      # dist/ — өндірістік жинақ
 
 ```
 ├── index.html, monitoring.html, technologies.html, assistant.html, eco-lab.html, media.html
-├── css/style.css                 # дизайн жүйесі, жарық/қараңғы тақырып
+├── css/style.css                 # базалық тор және компоненттер
+├── css/design-v2.css             # Design System v2: түстер, градиенттер, шыны беттер, анимациялар
 ├── js/
 │   ├── config.js                 # ← жалғыз конфигурация файлы
 │   ├── lib/                      # dom, api (Open-Meteo), aqi, charts (Chart.js + SVG резерв), icons, ai-client

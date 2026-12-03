@@ -108,7 +108,7 @@ export function initAgent(root) {
     runBtn.disabled = true; refBtn.disabled = true;
     resetSteps();
     logEl.textContent = '';
-    out.innerHTML = '<div class="skeleton" style="height:180px"></div>';
+    out.innerHTML = '<div class="agent-processing" role="progressbar" aria-label="Агент деректерді өңдеп жатыр"></div><div class="skeleton" style="height:180px"></div>';
     const focusId = citySel.value;
     try {
       step(0, 'active');

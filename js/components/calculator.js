@@ -51,10 +51,14 @@ export function initCalculator(root) {
     $$('output[data-for]', form).forEach((o) => { o.textContent = form.elements[o.dataset.for].value; });
     const r = compute(v);
     store.set('ecotech-calc', v);
-    $('#calc-total', root).textContent = fmt(r.total, 1);
-    const parts = [['transport', 'Көлік', r.transport], ['energy', 'Энергия', r.energy], ['food', 'Тамақ', r.food], ['goods', 'Тұтыну', r.goods]];
+    const totalEl = $('#calc-total', root);
+    const newTotal = fmt(r.total, 1);
+    if (totalEl.textContent !== newTotal) { totalEl.textContent = newTotal; totalEl.classList.remove('bump'); void totalEl.offsetWidth; totalEl.classList.add('bump'); }
+    const parts = [['transport', 'Көлік', r.transport, '#38BDF8'], ['energy', 'Энергия', r.energy, '#F59E0B'], ['food', 'Тамақ', r.food, '#10B981'], ['goods', 'Тұтыну', r.goods, '#8B5CF6']];
+    const donut = $('#calc-donut', root);
+    if (donut && r.total > 0) { const pc = (x) => ((x / r.total) * 100).toFixed(1); donut.style.setProperty('--a', pc(r.transport)); donut.style.setProperty('--b', pc(r.energy)); donut.style.setProperty('--c', pc(r.food)); }
     const max = Math.max(...parts.map((p) => p[2]), 0.01);
-    $('#calc-split', root).innerHTML = parts.map(([, label, val]) => `<div class="split-row"><span>${label}</span><div class="bar-mini"><i style="width:${(val / max) * 100}%"></i></div><span>${fmt(val, 2)} т</span></div>`).join('');
+    $('#calc-split', root).innerHTML = parts.map(([, label, val, color]) => `<div class="split-row" style="--sc:${color}"><span>${label}</span><div class="bar-mini"><i style="width:${(val / max) * 100}%"></i></div><span>${fmt(val, 2)} т</span></div>`).join('');
     const top = parts.reduce((a, b) => (b[2] > a[2] ? b : a));
     $('#calc-tip', root).textContent = TIPS[top[0]];
     const world = 4.7;

@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/design-v2.css">
   <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -22,6 +23,12 @@
 
   <!-- Hero баннер -->
   <section class="hero">
+    <div class="floaters" aria-hidden="true">
+      <span style="width:46px;left:6%;top:18%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/></svg></span>
+      <span style="width:30px;left:44%;top:10%;animation-delay:-2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2 21 7v10l-9 5-9-5V7Z"/></svg></span>
+      <span style="width:22px;left:52%;bottom:16%;animation-delay:-5s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <span style="width:38px;right:4%;top:8%;animation-delay:-3s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span>
+    </div>
     <div class="container">
       <div>
         <span class="kicker"><i data-lucide="leaf"></i> Тақырып №20 · Экология және цифрлық шешімдер</span>
@@ -32,28 +39,32 @@
           <a class="btn btn-outline-light" href="monitoring.html"><i data-lucide="map"></i> Мониторинг картасы</a>
         </div>
         <div class="hero-stats">
-          <div><b>10</b><span>қаланың ауа сапасы</span></div>
-          <div><b>10</b><span>жасыл технология</span></div>
-          <div><b>2</b><span>AI компоненті: агент + EcoBot</span></div>
+          <div><b data-count>10</b><span>қаланың ауа сапасы</span></div>
+          <div><b data-count>10</b><span>жасыл технология</span></div>
+          <div><b data-count>2</b><span>AI компоненті: агент + EcoBot</span></div>
         </div>
       </div>
-      <figure class="hero-art">
-        <img src="assets/img/ai/hero-nature-tech.svg" alt="Дала, таулар, жел турбиналары, күн панельдері және цифрлық датчиктер біріккен иллюстрация" width="1200" height="960">
-        <figcaption>AI иллюстрация · Claude (SVG)</figcaption>
-      </figure>
+      <div class="hero-wrap">
+        <figure class="hero-art">
+          <img src="assets/img/ai/hero-nature-tech.svg" alt="Дала, таулар, жел турбиналары, күн панельдері және цифрлық датчиктер біріккен иллюстрация" width="1200" height="960">
+          <figcaption>AI иллюстрация · Claude (SVG)</figcaption>
+        </figure>
+        <div class="glass-chip c1" data-accent="teal" aria-hidden="true"><span class="dot"><i data-lucide="activity"></i></span><span><b>10 қала</b><small>AQI · Open-Meteo</small></span></div>
+        <div class="glass-chip c2" data-accent="lime" aria-hidden="true"><span class="dot"><i data-lucide="sun"></i></span><span><b>7% ЖЭК</b><small>2025 · stat.gov.kz</small></span></div>
+      </div>
     </div>
   </section>
 
   <!-- Жобаның мақсаты -->
   <section class="section section--tight">
     <div class="container bento">
-      <article class="card span-7 reveal">
+      <article class="card span-7 reveal tilt" data-accent="emerald">
         <span class="kicker"><i data-lucide="target"></i> Жобаның мақсаты</span>
         <h2>Экологиялық деректерді әр адамға түсінікті ету</h2>
         <p class="lead">Жобаның мақсаты — экологиялық мәселелерді түсіндіру, Қазақстандағы қоршаған ортаның жағдайы туралы сенімді ақпарат беру және заманауи цифрлық технологиялардың (IoT, жасанды интеллект, ашық API, Smart City) экологияны жақсартудағы рөлін көрсету.</p>
         <p class="muted">Сайт ашық дереккөздерге сүйенеді: ауа сапасы Copernicus CAMS моделінің деректері негізінде Open-Meteo API арқылы алынады, ал статистикалық көрсеткіштердің әрқайсысына дереккөз көрсетілген.</p>
       </article>
-      <article class="card span-5 reveal" id="air-check">
+      <article class="card span-5 reveal card-glass" id="air-check" data-accent="teal">
         <span class="kicker"><i data-lucide="activity"></i> Жедел тексеру</span>
         <h3>Қазір ауа қандай?</h3>
         <div class="field">
@@ -69,7 +80,7 @@
   </section>
 
   <!-- Экологиялық көрсеткіштер -->
-  <section class="section section--tight">
+  <section class="section section--tight band-soft">
     <div class="container">
       <div class="section-head">
         <div>
@@ -79,48 +90,48 @@
         <p>Әр карточкадағы сан ресми немесе халықаралық дереккөзден алынған. Дереккөз сілтемесі карточканың төменгі жағында.</p>
       </div>
       <div class="bento">
-        <article class="card stat-card hoverable span-4 reveal">
+        <article class="card stat-card hoverable span-4 reveal tilt" data-accent="amber">
           <div class="icon-chip"><i data-lucide="sun"></i></div>
-          <div class="value">7<small>%</small></div>
+          <div class="value"><span data-count>7</span><small>%</small></div>
           <p>2025 жылы электр энергиясының ЖЭК (ірі ГЭС-сіз) өндірген үлесі. Ірі ГЭС-термен қоса — 14,5%.</p>
           <span class="tag fact">Нақты дерек</span>
           <span class="source">ҚР Ұлттық статистика бюросы, 2026 · <a href="https://stat.gov.kz/ru/news/za-desyat-let-proizvodstvo-elektroenergii-iz-vie-v-kazakhstane-vyroslo-bolee-chem-v-16-raz/" target="_blank" rel="noopener">stat.gov.kz</a></span>
         </article>
-        <article class="card stat-card hoverable span-4 reveal">
+        <article class="card stat-card hoverable span-4 reveal tilt" data-accent="rose">
           <div class="icon-chip"><i data-lucide="factory"></i></div>
-          <div class="value">62<small>%</small></div>
+          <div class="value"><span data-count>62</span><small>%</small></div>
           <p>2025 жылы ел электр энергиясының көмір жағатын станциялардан алынған үлесі.</p>
           <span class="tag fact">Нақты дерек</span>
           <span class="source">Ember, 2026 · <a href="https://ember-energy.org/latest-insights/kazakhstan-has-the-wind-to-power-its-demand-growth" target="_blank" rel="noopener">ember-energy.org</a></span>
         </article>
-        <article class="card stat-card hoverable span-4 reveal">
+        <article class="card stat-card hoverable span-4 reveal tilt" data-accent="sky">
           <div class="icon-chip"><i data-lucide="zap"></i></div>
-          <div class="value">≈603<small> г/кВт·сағ</small></div>
+          <div class="value">≈<span data-count>603</span><small> г/кВт·сағ</small></div>
           <p>Электр желісінің көміртек сыйымдылығы (CO₂-экв., 2025 ж. сәуір – 2026 ж. наурыз).</p>
           <span class="tag fact">Нақты дерек</span>
           <span class="source">Low-Carbon Power (Ember деректері) · <a href="https://lowcarbonpower.org/region/Kazakhstan" target="_blank" rel="noopener">lowcarbonpower.org</a></span>
         </article>
-        <article class="card stat-card hoverable span-4 reveal">
+        <article class="card stat-card hoverable span-4 reveal tilt" data-accent="lime">
           <div class="icon-chip"><i data-lucide="recycle"></i></div>
-          <div class="value">25,8<small>%</small></div>
+          <div class="value"><span data-count>25,8</span><small>%</small></div>
           <p>2024 жылы қатты тұрмыстық қалдықтарды өңдеу деңгейі (жоспар — 30%). Жыл сайын 4,5 млн тоннадан астам қалдық түзіледі.</p>
           <span class="tag fact">Нақты дерек</span>
           <span class="source">ҚР Үкімет отырысының материалдары, 26.03.2025 · <a href="https://primeminister.kz/assets/media/ism-26032025.pdf" target="_blank" rel="noopener">primeminister.kz</a></span>
         </article>
-        <article class="card stat-card hoverable span-4 reveal">
+        <article class="card stat-card hoverable span-4 reveal tilt" data-accent="violet">
           <div class="icon-chip"><i data-lucide="cloud"></i></div>
-          <div class="value">13,9<small> т CO₂</small></div>
+          <div class="value"><span data-count>13,9</span><small> т CO₂</small></div>
           <p>2024 жылы бір адамға шаққандағы CO₂ шығарындысы (әлемдік орташадан шамамен 3 есе жоғары).</p>
           <span class="tag fact">Нақты дерек</span>
           <span class="source">Our World in Data · <a href="https://ourworldindata.org/profile/co2/kazakhstan" target="_blank" rel="noopener">ourworldindata.org</a></span>
         </article>
-        <article class="card stat-card hoverable span-4 card-dark reveal">
+        <article class="card stat-card hoverable span-4 card-dark reveal tilt" data-accent="lime">
           <div class="icon-chip" style="background:rgba(110,231,183,.15);color:#6ee7b7"><i data-lucide="flag"></i></div>
-          <div class="value" style="color:#6ee7b7">2060</div>
+          <div class="value" style="background:none;-webkit-text-fill-color:#C7F36B;color:#C7F36B">2060</div>
           <p>Қазақстанның көміртек бейтараптығына қол жеткізу мақсаты — Президенттің 2023 жылғы 2 ақпандағы №121 Жарлығымен бекітілген стратегия.</p>
           <span class="source">UNFCCC · <a href="https://unfccc.int/documents/641563" target="_blank" rel="noopener">unfccc.int</a></span>
         </article>
-        <article class="card span-12 reveal">
+        <article class="card span-12 reveal" data-accent="lime">
           <div class="section-head" style="margin-bottom:12px">
             <h3 style="margin:0">ЖЭК-тің электр өндірісіндегі үлесі (ірі ГЭС-сіз), %</h3>
             <span class="tag fact">Нақты дерек</span>
@@ -135,7 +146,7 @@
   <!-- Аналитикалық мәтін -->
   <section class="section section--tight">
     <div class="container bento">
-      <article class="card span-8 reveal prose" style="max-width:none">
+      <article class="card span-8 reveal prose" style="max-width:none" data-accent="sky">
         <span class="kicker"><i data-lucide="file-text"></i> Қысқаша талдау</span>
         <h2>Неге бұл тақырып өзекті?</h2>
         <p>Қазақстан — энергетикасы көмірге негізделген, аумағы кең, климаты күрт континенталды ел. Электр энергиясының басым бөлігі әлі де көмір жағатын станцияларда өндіріледі, ал олардың едәуір бөлігі ескірген. Қыс мезгілінде жылыту маусымы мен ауа тоқырауы (температуралық инверсия) Алматы, Астана, Қарағанды, Өскемен сияқты қалаларда ұсақ бөлшектердің (PM2.5) жоғары концентрациясына әкеледі.</p>
@@ -153,19 +164,35 @@
     </div>
   </section>
 
+  <!-- Экологиялық ұсыныстар -->
+  <section class="section section--tight band-soft">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker" data-accent="lime"><i data-lucide="sprout"></i> Ұсыныстар</span><h2>Бүгін не істей аламыз?</h2></div>
+        <p>Ауа сапасы мен көміртек ізіне әсер ететін күнделікті қарапайым қадамдар.</p>
+      </div>
+      <div class="grid-2" data-stagger>
+        <article class="card hoverable recommend" data-accent="teal"><div class="icon-chip"><i data-lucide="bus"></i></div><div><h3 style="margin:0">Көлік</h3><p>Қысқа сапарларды жаяу немесе велосипедпен жүріп, қоғамдық көлікті жиірек пайдаланыңыз — қала ауасындағы NO₂ мен бөлшектер азаяды.</p></div></article>
+        <article class="card hoverable recommend" data-accent="amber"><div class="icon-chip"><i data-lucide="lightbulb"></i></div><div><h3 style="margin:0">Энергия</h3><p>LED шамдарын қолданып, құрылғыларды толық өшіріңіз: Қазақстанда әр кВт·сағ электр шамамен 0,6 кг CO₂ береді.</p></div></article>
+        <article class="card hoverable recommend" data-accent="lime"><div class="icon-chip"><i data-lucide="recycle"></i></div><div><h3 style="margin:0">Қалдықтар</h3><p>Құрғақ және ылғал қалдықтарды бөлек жинаңыз, батареялар мен шамдарды арнайы жинау нүктелеріне тапсырыңыз.</p></div></article>
+        <article class="card hoverable recommend" data-accent="rose"><div class="icon-chip"><i data-lucide="shield-alert"></i></div><div><h3 style="margin:0">Смог күндері</h3><p>AQI 150-ден асқанда сыртта жүгіруді бөлме ішіне ауыстырып, FFP2/KN95 респиратор мен HEPA сүзгілі тазартқышты қолданыңыз.</p></div></article>
+      </div>
+    </div>
+  </section>
+
   <!-- Бөлімдерге өту -->
   <section class="section section--tight">
     <div class="container">
       <div class="section-head">
         <div><span class="kicker"><i data-lucide="compass"></i> Бөлімдер</span><h2>Сайтты зерттеңіз</h2></div>
       </div>
-      <div class="grid-3">
-        <a class="card hoverable nav-card reveal" href="monitoring.html"><div class="icon-chip"><i data-lucide="map-pin"></i></div><h3>Экологиялық мониторинг</h3><p class="muted">10 қаладағы AQI, PM2.5, PM10, CO, NO₂ және температура. Интерактивті карта, салыстыру, диаграммалар.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
-        <a class="card hoverable nav-card reveal" href="technologies.html"><div class="icon-chip"><i data-lucide="cpu"></i></div><h3>Жасыл технологиялар</h3><p class="muted">Күн мен жел энергиясынан бастап IoT пен AI-ға дейін 10 технология және динамикалық салыстыру кестесі.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
-        <a class="card hoverable nav-card reveal" href="assistant.html"><div class="icon-chip"><i data-lucide="bot"></i></div><h3>AI экологиялық көмекшісі</h3><p class="muted">Деректерді автоматты талдайтын AI-агент және қазақша жауап беретін EcoBot чат-боты.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
-        <a class="card hoverable nav-card reveal" href="eco-lab.html"><div class="icon-chip"><i data-lucide="calculator"></i></div><h3>Эко-зертхана</h3><p class="muted">Көміртек ізі калькуляторы және 12 сұрақтан тұратын экологиялық тест.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
-        <a class="card hoverable nav-card reveal" href="media.html"><div class="icon-chip"><i data-lucide="clapperboard"></i></div><h3>Мультимедиа және жоба туралы</h3><p class="muted">AI иллюстрациялар галереясы, бейнеролик, фондық музыка және жоба құжаттамасы.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
-        <a class="card hoverable nav-card reveal card-dark" href="media.html#about"><div class="icon-chip" style="background:rgba(110,231,183,.15);color:#6ee7b7"><i data-lucide="graduation-cap"></i></div><h3>Жоба туралы</h3><p class="muted">Мақсаты, міндеттері, қолданылған технологиялар мен AI құралдары, дереккөздер.</p><span class="go" style="color:#6ee7b7">Өту <i data-lucide="arrow-right"></i></span></a>
+      <div class="grid-3" data-stagger>
+        <a class="card hoverable nav-card reveal tilt" data-accent="teal" href="monitoring.html"><div class="icon-chip"><i data-lucide="map-pin"></i></div><h3>Экологиялық мониторинг</h3><p class="muted">10 қаладағы AQI, PM2.5, PM10, CO, NO₂ және температура. Интерактивті карта, салыстыру, диаграммалар.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal tilt" data-accent="lime" href="technologies.html"><div class="icon-chip"><i data-lucide="cpu"></i></div><h3>Жасыл технологиялар</h3><p class="muted">Күн мен жел энергиясынан бастап IoT пен AI-ға дейін 10 технология және динамикалық салыстыру кестесі.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal tilt" data-accent="violet" href="assistant.html"><div class="icon-chip"><i data-lucide="bot"></i></div><h3>AI экологиялық көмекшісі</h3><p class="muted">Деректерді автоматты талдайтын AI-агент және қазақша жауап беретін EcoBot чат-боты.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal tilt" data-accent="amber" href="eco-lab.html"><div class="icon-chip"><i data-lucide="calculator"></i></div><h3>Эко-зертхана</h3><p class="muted">Көміртек ізі калькуляторы және 12 сұрақтан тұратын экологиялық тест.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal tilt" data-accent="rose" href="media.html"><div class="icon-chip"><i data-lucide="clapperboard"></i></div><h3>Мультимедиа және жоба туралы</h3><p class="muted">AI иллюстрациялар галереясы, бейнеролик, фондық музыка және жоба құжаттамасы.</p><span class="go">Өту <i data-lucide="arrow-right"></i></span></a>
+        <a class="card hoverable nav-card reveal card-dark tilt" data-accent="emerald" href="media.html#about"><div class="icon-chip" style="background:rgba(110,231,183,.15);color:#6ee7b7"><i data-lucide="graduation-cap"></i></div><h3>Жоба туралы</h3><p class="muted">Мақсаты, міндеттері, қолданылған технологиялар мен AI құралдары, дереккөздер.</p><span class="go" style="color:#6ee7b7">Өту <i data-lucide="arrow-right"></i></span></a>
       </div>
     </div>
   </section>

@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/design-v2.css">
   <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -29,18 +30,19 @@
 
   <section class="section section--tight">
     <div class="container">
+      <div class="tech-filter"><div id="tech-tabs"></div><span class="small muted">Санатты таңдаңыз — карточкалар бірден сүзіледі</span></div>
       <div class="grid-2" id="tech-cards"></div>
     </div>
   </section>
 
   <section class="section section--tight">
     <div class="container bento">
-      <article class="card span-7">
+      <article class="card span-7" data-accent="amber">
         <h3>Электр өндірісінің өмірлік цикл шығарындылары</h3>
         <div class="chart-box tall" id="lca-chart"></div>
         <span class="source">Медиана мәндері, г CO₂-экв/кВт·сағ. Дереккөз: IPCC (2014). AR5 WGIII, Annex III: Technology-specific cost and performance parameters. <span class="tag fact">Нақты дерек</span></span>
       </article>
-      <article class="card span-5 card-dark">
+      <article class="card span-5 card-dark" data-accent="lime">
         <h3>Қорытынды не дейді?</h3>
         <p>Көмір станциясы бір киловатт-сағатқа құрлықтағы жел станциясынан шамамен <b>75 есе</b>, күн станциясынан <b>17 есе</b> көп парниктік газ шығарады (өмірлік цикл бойынша).</p>
         <p>Қазақстанда электрдің 62%-ы көмірден алынатындықтан, әр жаңа жел немесе күн станциясы елдің көміртек ізін тікелей азайтады.</p>

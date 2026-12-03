@@ -45,7 +45,7 @@ export function initQuiz(root) {
     body.innerHTML = `
       <div class="progress" aria-hidden="true"><i style="width:100%"></i></div>
       <div style="text-align:center;padding:20px 0">
-        <div class="calc-total">${score} / ${QUIZ.length}</div>
+        <div class="score-ring" style="--p:${pct}"><div class="calc-total">${score} / ${QUIZ.length}</div></div>
         <p style="font-size:1.1rem;margin:8px 0 0"><b>${pct}%</b> — ${esc(verdict)}</p>
         <p class="small muted">Үздік нәтижеңіз: ${best} / ${QUIZ.length}</p>
         <button class="btn btn-primary" type="button" id="quiz-restart">Қайта тапсыру</button>

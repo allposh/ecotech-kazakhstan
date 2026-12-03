@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/design-v2.css">
   <script>try{var t=localStorage.getItem('ecotech-theme');t=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -35,7 +36,7 @@
         <p>Агент 10 қала бойынша деректерді API арқылы өзі жинайды, тексереді, AQI мен PM2.5-ті талдайды, қалаларды салыстырады және ұсыныстар береді.</p>
       </div>
       <div class="bento">
-        <article class="card span-5">
+        <article class="card span-5" data-accent="violet">
           <div class="field"><label for="agent-city">Талданатын қала</label><select id="agent-city"></select></div>
           <div class="btn-row" style="margin-top:12px">
             <button class="btn btn-primary" id="agent-run" type="button"><i data-lucide="sparkles"></i> AI талдау жасау</button>
@@ -46,14 +47,14 @@
           <h4 style="margin:16px 0 8px;font-size:.9rem">Агент журналы</h4>
           <pre class="agent-log" id="agent-log" aria-live="polite">«AI талдау жасау» батырмасын басыңыз.</pre>
         </article>
-        <article class="card span-7 agent-output" aria-live="polite">
+        <article class="card span-7 agent-output" aria-live="polite" data-accent="teal">
           <div id="agent-output">
             <h3>Нәтиже осында шығады</h3>
             <p class="muted">Агент іске қосылғанда мыналарды көрсетеді: таңдалған қаланың AQI деңгейі және оның түсіндірмесі, PM2.5-тің ДДҰ нормасына қатынасы, 10 қаланың ішіндегі орны, санаттар бойынша бөліну, ұсыныстар, деректердің уақыты мен дереккөзі.</p>
           </div>
           <div class="chart-box" id="agent-chart" style="margin-top:18px"></div>
         </article>
-        <article class="card span-12">
+        <article class="card span-12" data-accent="sky">
           <details>
             <summary style="cursor:pointer;font-weight:700">Агент қалай жұмыс істейді? (алгоритм)</summary>
             <ol class="small" style="margin-top:10px">
